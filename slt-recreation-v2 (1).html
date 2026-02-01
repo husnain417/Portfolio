@@ -1,0 +1,1076 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SLT - Crafting Digital Experiences that stick</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-purple: #a78bfa;
+            --dark-bg: #0a0a0a;
+            --text-primary: #ffffff;
+            --text-secondary: #a0a0a0;
+        }
+
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+            background: var(--dark-bg);
+            color: var(--text-primary);
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Animated Geometric Background - Static Hexagons */
+        .geometric-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .geometric-bg svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        .hex-network {
+            fill: none;
+            stroke: rgba(167, 139, 250, 0.12);
+            stroke-width: 0.8;
+        }
+
+        .hex-group {
+            animation: driftFloat 40s ease-in-out infinite;
+            transform-origin: center;
+        }
+
+        .hex-group:nth-child(1) {
+            animation-delay: 0s;
+        }
+
+        .hex-group:nth-child(2) {
+            animation-delay: -10s;
+        }
+
+        .hex-group:nth-child(3) {
+            animation-delay: -20s;
+        }
+
+        .hex-group:nth-child(4) {
+            animation-delay: -30s;
+        }
+
+        @keyframes driftFloat {
+            0%, 100% {
+                transform: translate(0, 0) rotate(0deg);
+            }
+            25% {
+                transform: translate(30px, -20px) rotate(5deg);
+            }
+            50% {
+                transform: translate(-20px, 30px) rotate(-3deg);
+            }
+            75% {
+                transform: translate(25px, 15px) rotate(4deg);
+            }
+        }
+
+        /* Spinning Hexagons - Based on Video */
+        .spinning-hexagons {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .hex-spinner {
+            position: absolute;
+            width: 450px;
+            height: 450px;
+        }
+
+        .hex-spinner svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        .hex-spinner-1 {
+            top: -80px;
+            left: 12%;
+            animation: spinSlow1 50s linear infinite;
+        }
+
+        .hex-spinner-2 {
+            top: -20px;
+            right: 8%;
+            animation: spinSlow2 45s linear infinite reverse;
+        }
+
+        .hex-spinner-3 {
+            bottom: 15%;
+            right: 15%;
+            animation: spinSlow3 55s linear infinite;
+        }
+
+        .hex-spinner-4 {
+            bottom: 20%;
+            left: 5%;
+            animation: spinSlow4 48s linear infinite reverse;
+            opacity: 0.7;
+        }
+
+        .spinning-hex-outline {
+            fill: none;
+            stroke: rgba(167, 139, 250, 0.15);
+            stroke-width: 1;
+        }
+
+        @keyframes spinSlow1 {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes spinSlow2 {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(-360deg); }
+        }
+
+        @keyframes spinSlow3 {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes spinSlow4 {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(-360deg); }
+        }
+
+        /* Container */
+        .container {
+            position: relative;
+            z-index: 1;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Header */
+        header {
+            padding: 2rem 4rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+            z-index: 10;
+        }
+
+        .logo {
+            font-size: 2.5rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            animation: fadeInDown 0.8s ease-out;
+        }
+
+        .menu-toggle {
+            width: 40px;
+            height: 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            cursor: pointer;
+            animation: fadeInDown 0.8s ease-out 0.2s backwards;
+        }
+
+        .menu-toggle span {
+            width: 100%;
+            height: 2px;
+            background: var(--text-primary);
+            transition: all 0.3s ease;
+        }
+
+        .menu-toggle:hover span {
+            background: var(--primary-purple);
+        }
+
+        /* Main Content */
+        main {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 0 4rem 8rem;
+        }
+
+        .hero-content {
+            max-width: 900px;
+        }
+
+        .hero-title {
+            font-size: 5.5rem;
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 2rem;
+            letter-spacing: -0.03em;
+        }
+
+        .hero-title .crafting {
+            font-weight: 700;
+            animation: fadeInUp 0.8s ease-out 0.3s backwards;
+        }
+
+        .hero-title .digital {
+            font-weight: 300;
+            animation: fadeInUp 0.8s ease-out 0.4s backwards;
+        }
+
+        .hero-title .experiences {
+            font-weight: 700;
+            animation: fadeInUp 0.8s ease-out 0.5s backwards;
+        }
+
+        .hero-title .stick {
+            font-weight: 300;
+            animation: fadeInUp 0.8s ease-out 0.6s backwards;
+        }
+
+        .hero-description {
+            font-size: 1.1rem;
+            line-height: 1.7;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin-bottom: 3rem;
+            animation: fadeInUp 0.8s ease-out 0.7s backwards;
+        }
+
+        /* CTA Buttons */
+        .cta-container {
+            display: flex;
+            gap: 2rem;
+            animation: fadeInUp 0.8s ease-out 0.8s backwards;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1.2rem 2.5rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary {
+            background: var(--primary-purple);
+            color: var(--dark-bg);
+            box-shadow: 0 10px 40px rgba(167, 139, 250, 0.3);
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn-primary:hover::before {
+            left: 100%;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 50px rgba(167, 139, 250, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--text-primary);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--primary-purple);
+            color: var(--primary-purple);
+            transform: translateY(-2px);
+        }
+
+        .btn-arrow {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--dark-bg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.3s ease;
+        }
+
+        .btn:hover .btn-arrow {
+            transform: translateX(5px);
+        }
+
+        .btn-arrow svg {
+            width: 12px;
+            height: 12px;
+            stroke: var(--primary-purple);
+            stroke-width: 2;
+        }
+
+        .btn-secondary .btn-arrow {
+            background: var(--primary-purple);
+        }
+
+        .btn-secondary .btn-arrow svg {
+            stroke: var(--dark-bg);
+        }
+
+        /* Scroll Indicator */
+        .scroll-indicator {
+            position: fixed;
+            bottom: 3rem;
+            right: 3rem;
+            width: 120px;
+            height: 120px;
+            animation: fadeIn 1s ease-out 1s backwards;
+        }
+
+        .scroll-circle {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            border: 1px solid rgba(167, 139, 250, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .scroll-circle:hover {
+            border-color: var(--primary-purple);
+            transform: scale(1.05);
+        }
+
+        .scroll-text {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+        }
+
+        .scroll-text text {
+            fill: var(--text-secondary);
+            font-size: 11px;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            font-weight: 400;
+        }
+
+        .scroll-arrow {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--primary-purple);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        .scroll-arrow svg {
+            width: 16px;
+            height: 16px;
+            stroke: var(--dark-bg);
+            stroke-width: 2;
+        }
+
+        /* Home Link */
+        .home-link {
+            position: fixed;
+            left: 2rem;
+            bottom: 50%;
+            transform: translateY(50%) rotate(-90deg);
+            transform-origin: left center;
+            font-size: 0.85rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: color 0.3s ease;
+            animation: fadeIn 1s ease-out 0.9s backwards;
+        }
+
+        .home-link:hover {
+            color: var(--primary-purple);
+        }
+
+        /* Animations */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes rotate {
+            from {
+                transform: rotate(0deg);
+            }
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(8px);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            header {
+                padding: 2rem;
+            }
+
+            main {
+                padding: 0 2rem 6rem;
+            }
+
+            .hero-title {
+                font-size: 4rem;
+            }
+
+            .scroll-indicator {
+                right: 2rem;
+                bottom: 2rem;
+                width: 100px;
+                height: 100px;
+            }
+
+            .hex-spinner {
+                width: 300px;
+                height: 300px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 3rem;
+            }
+
+            .cta-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .btn {
+                justify-content: center;
+            }
+
+            .scroll-indicator {
+                width: 80px;
+                height: 80px;
+            }
+
+            .home-link {
+                display: none;
+            }
+
+            .hex-spinner {
+                width: 250px;
+                height: 250px;
+            }
+        }
+
+        /* New Sections Styling */
+        .section {
+            min-height: 100vh;
+            padding: 8rem 4rem;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .section-light {
+            background: #ffffff;
+            color: #0a0a0a;
+        }
+
+        .section-dark {
+            background: #0a0a0a;
+            color: #ffffff;
+        }
+
+        .section-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .section-header {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 4rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .section-header-icon {
+            font-size: 3rem;
+        }
+
+        /* Skills Section */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 3rem;
+        }
+
+        .skill-category {
+            background: rgba(167, 139, 250, 0.05);
+            padding: 2.5rem;
+            border-radius: 16px;
+            border: 1px solid rgba(167, 139, 250, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .section-light .skill-category {
+            background: rgba(167, 139, 250, 0.08);
+            border: 1px solid rgba(167, 139, 250, 0.15);
+        }
+
+        .skill-category:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary-purple);
+            box-shadow: 0 10px 40px rgba(167, 139, 250, 0.15);
+        }
+
+        .skill-category h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            color: var(--primary-purple);
+        }
+
+        .skill-category ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .skill-category li {
+            padding: 0.6rem 0;
+            font-size: 1rem;
+            line-height: 1.6;
+            color: inherit;
+            display: flex;
+            align-items: flex-start;
+            gap: 0.5rem;
+        }
+
+        .skill-category li::before {
+            content: "•";
+            color: var(--primary-purple);
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        /* Projects Section */
+        .projects-grid {
+            display: grid;
+            gap: 3rem;
+        }
+
+        .project-card {
+            background: rgba(167, 139, 250, 0.05);
+            padding: 3rem;
+            border-radius: 20px;
+            border: 1px solid rgba(167, 139, 250, 0.1);
+            transition: all 0.4s ease;
+        }
+
+        .section-dark .project-card {
+            background: rgba(167, 139, 250, 0.08);
+            border: 1px solid rgba(167, 139, 250, 0.15);
+        }
+
+        .project-card:hover {
+            transform: translateX(10px);
+            border-color: var(--primary-purple);
+            box-shadow: 0 15px 60px rgba(167, 139, 250, 0.2);
+        }
+
+        .project-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            margin-bottom: 1.5rem;
+            gap: 2rem;
+        }
+
+        .project-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .project-subtitle {
+            font-size: 1.1rem;
+            color: var(--primary-purple);
+            font-weight: 500;
+        }
+
+        .project-description {
+            font-size: 1.05rem;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+            opacity: 0.9;
+        }
+
+        .section-light .project-description {
+            color: #333;
+        }
+
+        .project-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .project-tech strong {
+            color: var(--primary-purple);
+            margin-right: 0.5rem;
+        }
+
+        @media (max-width: 1024px) {
+            .section {
+                padding: 6rem 2rem;
+            }
+
+            .section-header {
+                font-size: 2.5rem;
+            }
+
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .section-header {
+                font-size: 2rem;
+            }
+
+            .project-card {
+                padding: 2rem;
+            }
+
+            .project-title {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Spinning Hexagons - More Prominent -->
+    <div class="spinning-hexagons">
+        <!-- Top Left Large Hexagon -->
+        <div class="hex-spinner hex-spinner-1">
+            <svg viewBox="0 0 450 450">
+                <!-- Outer hexagon -->
+                <polygon class="spinning-hex-outline" points="225,40 375,122.5 375,287.5 225,370 75,287.5 75,122.5"/>
+                <!-- Inner connected hexagons -->
+                <polygon class="spinning-hex-outline" points="225,90 335,147.5 335,262.5 225,320 115,262.5 115,147.5"/>
+                <polygon class="spinning-hex-outline" points="225,130 300,170 300,250 225,290 150,250 150,170"/>
+                <!-- Diagonal connecting lines -->
+                <line class="spinning-hex-outline" x1="75" y1="122.5" x2="150" y2="170"/>
+                <line class="spinning-hex-outline" x1="375" y1="122.5" x2="300" y2="170"/>
+                <line class="spinning-hex-outline" x1="375" y1="287.5" x2="300" y2="250"/>
+                <line class="spinning-hex-outline" x1="75" y1="287.5" x2="150" y2="250"/>
+            </svg>
+        </div>
+
+        <!-- Top Right Large Hexagon -->
+        <div class="hex-spinner hex-spinner-2">
+            <svg viewBox="0 0 450 450">
+                <polygon class="spinning-hex-outline" points="225,40 375,122.5 375,287.5 225,370 75,287.5 75,122.5"/>
+                <polygon class="spinning-hex-outline" points="225,80 350,145 350,275 225,340 100,275 100,145"/>
+                <line class="spinning-hex-outline" x1="225" y1="40" x2="225" y2="80"/>
+                <line class="spinning-hex-outline" x1="75" y1="122.5" x2="100" y2="145"/>
+                <line class="spinning-hex-outline" x1="375" y1="122.5" x2="350" y2="145"/>
+                <line class="spinning-hex-outline" x1="375" y1="287.5" x2="350" y2="275"/>
+                <line class="spinning-hex-outline" x1="75" y1="287.5" x2="100" y2="275"/>
+                <line class="spinning-hex-outline" x1="225" y1="370" x2="225" y2="340"/>
+            </svg>
+        </div>
+
+        <!-- Bottom Right Hexagon -->
+        <div class="hex-spinner hex-spinner-3">
+            <svg viewBox="0 0 450 450">
+                <polygon class="spinning-hex-outline" points="225,50 360,130 360,290 225,370 90,290 90,130"/>
+                <polygon class="spinning-hex-outline" points="225,110 320,167.5 320,282.5 225,340 130,282.5 130,167.5"/>
+                <polygon class="spinning-hex-outline" points="225,160 285,195 285,255 225,290 165,255 165,195"/>
+                <!-- Cross pattern -->
+                <line class="spinning-hex-outline" x1="90" y1="130" x2="360" y2="290"/>
+                <line class="spinning-hex-outline" x1="360" y1="130" x2="90" y2="290"/>
+            </svg>
+        </div>
+
+        <!-- Bottom Left Hexagon -->
+        <div class="hex-spinner hex-spinner-4">
+            <svg viewBox="0 0 450 450">
+                <polygon class="spinning-hex-outline" points="225,60 355,135 355,285 225,360 95,285 95,135"/>
+                <polygon class="spinning-hex-outline" points="225,120 310,170 310,270 225,320 140,270 140,170"/>
+                <circle class="spinning-hex-outline" cx="225" cy="210" r="40"/>
+            </svg>
+        </div>
+    </div>
+
+    <!-- Static Background Hexagons -->
+    <div class="geometric-bg">
+        <svg viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+            <!-- Bottom scattered hexagons -->
+            <g class="hex-group">
+                <polygon class="hex-network" points="800,850 850,820 900,850 900,910 850,940 800,910"/>
+                <polygon class="hex-network" points="850,750 920,710 990,750 990,830 920,870 850,830"/>
+            </g>
+            
+            <g class="hex-group">
+                <polygon class="hex-network" points="1200,900 1280,860 1360,900 1360,980 1280,1020 1200,980"/>
+                <polygon class="hex-network" points="1100,800 1160,770 1220,800 1220,860 1160,890 1100,860"/>
+            </g>
+        </svg>
+    </div>
+
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <div class="logo">SLT.</div>
+            <div class="menu-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main>
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    <div class="crafting">Crafting <span class="digital">Digital</span></div>
+                    <div class="experiences">Experiences <span class="stick">that stick</span></div>
+                </h1>
+                
+                <p class="hero-description">
+                    Welcome to our world of endless imagination and boundless creativity where code meets charm - and your ideas go live. You imagine it and we build it.
+                </p>
+
+                <div class="cta-container">
+                    <a href="#" class="btn btn-primary">
+                        <span>What We Do</span>
+                        <span class="btn-arrow">
+                            <svg viewBox="0 0 24 24" fill="none">
+                                <path d="M5 12h14M12 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </span>
+                    </a>
+                    
+                    <a href="#" class="btn btn-secondary">
+                        <span>View Works</span>
+                        <span class="btn-arrow">
+                            <svg viewBox="0 0 24 24" fill="none">
+                                <path d="M5 12h14M12 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </span>
+                    </a>
+                </div>
+            </div>
+        </main>
+
+        <!-- Scroll Indicator -->
+        <div class="scroll-indicator" onclick="document.getElementById('skills-section').scrollIntoView({behavior: 'smooth'})">
+            <div class="scroll-circle">
+                <svg class="scroll-text" viewBox="0 0 120 120">
+                    <path id="curve" d="M 60,60 m -50,0 a 50,50 0 1,1 100,0 a 50,50 0 1,1 -100,0" fill="transparent"/>
+                    <text>
+                        <textPath href="#curve" startOffset="0%">
+                            SCROLL DOWN • SCROLL DOWN • 
+                        </textPath>
+                    </text>
+                </svg>
+                <div class="scroll-arrow">
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <path d="M12 5v14M5 12l7 7 7-7" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+            </div>
+        </div>
+
+        <!-- Home Link -->
+        <a href="#" class="home-link">Home</a>
+    </div>
+
+    <!-- Skills Section (Light Background) -->
+    <section id="skills-section" class="section section-light">
+        <div class="section-content">
+            <h2 class="section-header">
+                <span class="section-header-icon">🧠</span>
+                Skills
+            </h2>
+            
+            <div class="skills-grid">
+                <div class="skill-category">
+                    <h3>Backend Engineering</h3>
+                    <ul>
+                        <li>REST API design & development</li>
+                        <li>Authentication & Authorization (JWT, RBAC)</li>
+                        <li>Schema & data modeling</li>
+                        <li>Transaction handling & data integrity</li>
+                        <li>API testing & validation</li>
+                    </ul>
+                </div>
+
+                <div class="skill-category">
+                    <h3>Programming Languages</h3>
+                    <ul>
+                        <li>JavaScript / TypeScript</li>
+                        <li>Java</li>
+                        <li>Python</li>
+                        <li>C++</li>
+                    </ul>
+                </div>
+
+                <div class="skill-category">
+                    <h3>Frameworks & Libraries</h3>
+                    <ul>
+                        <li>Node.js, Express.js</li>
+                        <li>Spring Boot, Spring Security</li>
+                        <li>FastAPI</li>
+                        <li>React.js, Next.js (working knowledge)</li>
+                    </ul>
+                </div>
+
+                <div class="skill-category">
+                    <h3>Databases & Caching</h3>
+                    <ul>
+                        <li>PostgreSQL, MySQL</li>
+                        <li>MongoDB</li>
+                        <li>Redis</li>
+                        <li>Firebase</li>
+                    </ul>
+                </div>
+
+                <div class="skill-category">
+                    <h3>DevOps & Tooling</h3>
+                    <ul>
+                        <li>Docker, Docker Compose</li>
+                        <li>Kubernetes (basics)</li>
+                        <li>Git & GitHub</li>
+                        <li>CI/CD fundamentals</li>
+                    </ul>
+                </div>
+
+                <div class="skill-category">
+                    <h3>Other</h3>
+                    <ul>
+                        <li>System & backend architecture</li>
+                        <li>Debugging & performance optimization</li>
+                        <li>Unit & integration testing</li>
+                        <li>Basic UI/UX collaboration (Figma)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section (Dark Background) -->
+    <section id="projects-section" class="section section-dark">
+        <div class="section-content">
+            <h2 class="section-header">
+                <span class="section-header-icon">🚀</span>
+                Projects
+            </h2>
+            
+            <div class="projects-grid">
+                <div class="project-card">
+                    <div class="project-header">
+                        <div>
+                            <h3 class="project-title">Toolvio</h3>
+                            <p class="project-subtitle">Schema-Driven Backend Platform</p>
+                        </div>
+                    </div>
+                    <p class="project-description">
+                        A dynamic backend system that allows defining entities at runtime with automatic CRUD API generation, versioning, audit logs, and offline synchronization. Designed to support scalable web and mobile applications.
+                    </p>
+                    <div class="project-tech">
+                        <strong>Tech:</strong>
+                        <span>Node.js, Express, MongoDB, Redis, Docker, REST APIs, React Native</span>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-header">
+                        <div>
+                            <h3 class="project-title">CryptoPilotAI</h3>
+                            <p class="project-subtitle">Crypto Trading Assistant</p>
+                        </div>
+                    </div>
+                    <p class="project-description">
+                        A data-driven platform that aggregates real-time cryptocurrency data from multiple exchanges and APIs, providing insights and trade recommendations through a clean dashboard interface.
+                    </p>
+                    <div class="project-tech">
+                        <strong>Tech:</strong>
+                        <span>TypeScript, Node.js, REST APIs, React, CoinGecko API, Gemini API</span>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-header">
+                        <div>
+                            <h3 class="project-title">STETH</h3>
+                            <p class="project-subtitle">Medical Wear E-Commerce Platform</p>
+                        </div>
+                    </div>
+                    <p class="project-description">
+                        A full-stack e-commerce backend built with role-based access control, order management, discount workflows, and admin dashboards, optimized for secure and scalable operations.
+                    </p>
+                    <div class="project-tech">
+                        <strong>Tech:</strong>
+                        <span>Node.js, Express, MongoDB, JWT, REST APIs, React</span>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-header">
+                        <div>
+                            <h3 class="project-title">Daad</h3>
+                            <p class="project-subtitle">E-Commerce System (Spring Boot)</p>
+                        </div>
+                    </div>
+                    <p class="project-description">
+                        A secure and transactional e-commerce system migrated to Spring Boot, featuring JWT authentication, RBAC, and robust backend-frontend integration for orders, users, and products.
+                    </p>
+                    <div class="project-tech">
+                        <strong>Tech:</strong>
+                        <span>Java, Spring Boot, Spring Security, PostgreSQL, JPA/Hibernate, REST APIs, React</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Add subtle parallax effect to geometric shapes
+        document.addEventListener('mousemove', (e) => {
+            const spinners = document.querySelectorAll('.hex-spinner');
+            const x = e.clientX / window.innerWidth;
+            const y = e.clientY / window.innerHeight;
+            
+            spinners.forEach((spinner, index) => {
+                const speed = (index + 1) * 0.3;
+                const moveX = (x - 0.5) * speed * 15;
+                const moveY = (y - 0.5) * speed * 15;
+                
+                // Apply subtle parallax without interfering with rotation
+                const currentTransform = spinner.style.transform || '';
+                if (!currentTransform.includes('translate')) {
+                    spinner.style.transform += ` translate(${moveX}px, ${moveY}px)`;
+                }
+            });
+        });
+
+        // Smooth scroll behavior for all anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+
+        // Menu toggle interaction
+        const menuToggle = document.querySelector('.menu-toggle');
+        menuToggle.addEventListener('click', () => {
+            menuToggle.classList.toggle('active');
+        });
+
+        // Intersection Observer for scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe all skill categories and project cards
+        document.querySelectorAll('.skill-category, .project-card').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>

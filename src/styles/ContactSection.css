@@ -1,0 +1,172 @@
+.contact-section {
+    background: #0a0a0a;
+    /* Match your dark bg */
+    padding: 80px 20px;
+    position: relative;
+    overflow: hidden;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.contact-container {
+    max-width: 800px;
+    /* Reduced from 1000px */
+    margin: 0 auto;
+    text-align: center;
+    position: relative;
+    z-index: 10;
+}
+
+/* Header */
+.contact-header {
+    margin-bottom: 48px;
+}
+
+.contact-icon {
+    font-size: 32px;
+    /* Much smaller */
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 56px;
+    background: rgba(168, 85, 247, 0.1);
+    border-radius: 12px;
+    margin-bottom: 16px;
+}
+
+.contact-icon svg {
+    color: #a855f7;
+}
+
+.contact-title {
+    font-size: 40px;
+    font-weight: 700;
+    color: white;
+    margin-bottom: 16px;
+    letter-spacing: -0.02em;
+}
+
+.contact-intro {
+    font-size: 16px;
+    color: #94a3b8;
+    line-height: 1.6;
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+/* Contact Grid (Compact & Professional) */
+.contact-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+/* All cards same size - NO spanning */
+.contact-card {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    padding: 24px 20px;
+    /* Much more compact */
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.contact-card:hover {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: rgba(168, 85, 247, 0.3);
+    transform: translateY(-2px);
+}
+
+/* Subtle glow on hover */
+.contact-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at center,
+            rgba(168, 85, 247, 0.1),
+            transparent 70%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.contact-card:hover::before {
+    opacity: 1;
+}
+
+/* Icon styling - SMALL and professional */
+.contact-card-icon {
+    width: 28px;
+    height: 28px;
+    color: #a855f7;
+    margin-bottom: 4px;
+}
+
+.contact-card-label {
+    font-size: 11px;
+    font-weight: 600;
+    color: #64748b;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    margin-bottom: 2px;
+}
+
+.contact-card-value {
+    font-size: 14px;
+    font-weight: 500;
+    color: #e2e8f0;
+    line-height: 1.4;
+    text-align: center;
+    word-break: break-all;
+}
+
+/* Email gets slightly different styling but SAME SIZE card */
+.contact-card.email .contact-card-value {
+    color: #c084fc;
+    font-weight: 600;
+}
+
+/* Resume Button Style (Professional, Not Flashy) */
+.contact-card.resume {
+    background: rgba(168, 85, 247, 0.08);
+    border-color: rgba(168, 85, 247, 0.2);
+    cursor: pointer;
+}
+
+.contact-card.resume:hover {
+    background: rgba(168, 85, 247, 0.12);
+    border-color: rgba(168, 85, 247, 0.4);
+}
+
+.contact-card.resume .contact-card-value {
+    color: #c084fc;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+    .contact-grid {
+        grid-template-columns: 1fr;
+        max-width: 400px;
+    }
+
+    .contact-title {
+        font-size: 32px;
+    }
+
+    .contact-card {
+        padding: 20px 16px;
+    }
+}
