@@ -18,17 +18,18 @@ const Hero = () => {
   return (
     <main>
       <div className="hero-content">
+        <div className="hero-eyebrow u-mono">FULL-STACK ENGINEER — AI-NATIVE</div>
         <h1 className="hero-title">
           <div className="crafting">
-            <span className="digital">Hi I'm</span> Husnain
+            Full-Stack Engineer.
           </div>
           <div className="experiences">
-            Backend <span className="stick">Engineer</span>
+            AI-Native, by design.<span className="terminal-cursor u-mono" aria-hidden="true">_</span>
           </div>
         </h1>
 
         <p className="hero-description">
-          Building scalable backend systems with secure APIs, AI integrations, and robust data architectures. Specializing in authentication, transactions, and real-time data processing.
+          I build scalable backend systems with secure APIs, real-time data processing, and robust data architectures — and increasingly bake AI directly into them, from computer vision pipelines to async ML workflows. Full-stack end to end: web, mobile, and the AI in between.
         </p>
 
         <div className="cta-container">

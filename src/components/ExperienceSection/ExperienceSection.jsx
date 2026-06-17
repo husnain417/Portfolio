@@ -50,17 +50,16 @@ const ExperienceSection = () => {
 
     const experiences = [
         {
-            date: '2024 - Present',
+            date: 'Nov 2024 – Mar 2026',
             title: 'Full Stack Developer',
             company: 'Rubrix Code',
-            description: 'Building and delivering production backend systems and full-stack features, focusing on REST APIs, databases, authentication, and scalable architecture.',
+            description: 'Developed 8+ full-stack web applications using Node.js, React.js, Next.js, MongoDB, and REST APIs across multiple client projects. Built secure backend systems with JWT authentication, RBAC, modular architecture, and frontend-backend integrations in fast-paced development cycles.',
         },
-        // Adding more dummy data to fill the space if needed
         {
-            date: '2023',
-            title: 'Backend Engineering Intern',
+            date: 'Jun 2023 – Aug 2023',
+            title: 'Backend Intern',
             company: 'Sofit Consultancy',
-            description: 'Worked on a banking application backend, implementing RBAC, secure API endpoints, transaction handling, and unit testing.',
+            description: 'Developed backend APIs and transaction workflows for a banking application, gaining hands-on experience with role-based access control, middleware architecture, and service integration.',
         }
     ]
 

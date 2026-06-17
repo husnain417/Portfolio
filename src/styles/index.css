@@ -9,6 +9,10 @@
     --dark-bg: #0a0a0a;
     --text-primary: #ffffff;
     --text-secondary: #a0a0a0;
+    /* Derived surfaces/glow (computed from existing tokens) */
+    --surface-elevated: color-mix(in srgb, var(--dark-bg) 92%, white);
+    --accent-glow: color-mix(in srgb, var(--primary-purple) 60%, white);
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
 }
 
 html {
@@ -22,6 +26,12 @@ body {
     overflow-x: hidden;
     position: relative;
     margin: 0;
+}
+
+/* Mono utility (use sparingly: labels/chips/numerics only) */
+.u-mono {
+    font-family: var(--font-mono);
+    letter-spacing: 0.08em;
 }
 
 /* Animations */
@@ -56,6 +66,18 @@ body {
 
     to {
         opacity: 1;
+    }
+}
+
+@keyframes terminalCursorBlink {
+    0%,
+    49% {
+        opacity: 1;
+    }
+
+    50%,
+    100% {
+        opacity: 0;
     }
 }
 
