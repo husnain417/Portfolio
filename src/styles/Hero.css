@@ -26,13 +26,18 @@ main {
     align-items: center;
 }
 
-.hero-eyebrow {
-    font-size: 12px;
-    font-weight: 600;
-    color: rgba(255, 255, 255, 0.65);
-    text-transform: uppercase;
-    margin-bottom: 18px;
+.hero-greeting {
+    font-size: 1.6rem;
+    font-weight: 400;
+    color: var(--text-secondary);
+    margin-bottom: 1.25rem;
+    letter-spacing: 0.01em;
     animation: fadeInUp 0.8s ease-out 0.2s backwards;
+}
+
+.hero-name {
+    color: var(--text-primary);
+    font-weight: 600;
 }
 
 .terminal-cursor {
@@ -194,6 +199,10 @@ main {
         text-align: center;
     }
 
+    .hero-greeting {
+        font-size: 1.4rem;
+    }
+
     .hero-title {
         font-size: 4rem;
         align-items: center;
@@ -201,6 +210,10 @@ main {
 }
 
 @media (max-width: 768px) {
+    .hero-greeting {
+        font-size: 1.25rem;
+    }
+
     .hero-title {
         font-size: 3rem;
         align-items: center;

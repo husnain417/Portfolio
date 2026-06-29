@@ -18,7 +18,9 @@ const Hero = () => {
   return (
     <main>
       <div className="hero-content">
-        <div className="hero-eyebrow u-mono">FULL-STACK ENGINEER — AI-NATIVE</div>
+        <p className="hero-greeting">
+          Hi, I'm <span className="hero-name">Husnain</span>
+        </p>
         <h1 className="hero-title">
           <div className="crafting">
             Full-Stack Engineer.
