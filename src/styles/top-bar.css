@@ -1,0 +1,56 @@
+.top {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: var(--bg);
+}
+.top-in {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 68px;
+}
+.brand {
+  font-weight: 600;
+  text-decoration: none;
+  margin-right: auto;
+  white-space: nowrap;
+}
+nav a,
+.brand,
+.theme {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+.top nav {
+  display: flex;
+}
+.top nav a {
+  padding: 0 14px;
+  text-decoration: none;
+  color: var(--mut);
+}
+.top nav a:hover,
+.top nav a[aria-current] {
+  color: var(--ink);
+}
+.top nav a[aria-current] {
+  text-decoration: underline;
+  text-decoration-color: var(--acc);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.5em;
+}
+.theme {
+  width: 44px;
+  justify-content: center;
+  background: none;
+  border: 0;
+  color: var(--mut);
+  cursor: pointer;
+  padding: 0;
+  margin-right: -12px;
+}
+.theme:hover {
+  color: var(--ink);
+}

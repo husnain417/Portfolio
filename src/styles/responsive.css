@@ -1,0 +1,250 @@
+@media (max-width: 1240px) {
+  .body {
+    grid-template-columns: 1fr;
+  }
+  .more li {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .more li p {
+    grid-column: 1/-1;
+    grid-row: 2;
+  }
+}
+@media (max-width: 1000px) {
+  .stage {
+    display: block;
+  }
+  .hero {
+    min-height: 0;
+    padding: 44px 0 8px;
+  }
+  .rail-in {
+    position: static;
+    height: auto;
+    min-height: 0;
+    max-height: none;
+    padding: 28px 0 56px;
+    max-width: 600px;
+    --stack-max: 560px;
+  }
+  .picks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .picks button {
+    min-height: 44px;
+    padding: 0 14px;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+    background: none;
+    color: var(--ink);
+    font: 500 15px var(--ff);
+    cursor: pointer;
+  }
+  .picks button[aria-pressed='true'] {
+    border-color: var(--acc);
+    box-shadow: inset 0 0 0 1px var(--acc);
+  }
+  .mini {
+    display: flex;
+    gap: 18px;
+    align-items: center;
+    padding: 8px 0;
+  }
+  .proj {
+    padding-bottom: 76px;
+  }
+  .sec,
+  .case > section,
+  .big {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .big img,
+  .big .app,
+  .big figcaption {
+    grid-column: 1;
+    grid-row: auto;
+  }
+  .big img,
+  .big .app {
+    order: -1;
+  }
+  .loop i {
+    display: none;
+  }
+  .sec {
+    padding-block: 64px;
+  }
+  .case > section {
+    margin-top: 56px;
+  }
+  .dia {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .dia {
+    grid-template-columns: 1fr;
+    gap: 36px;
+    max-width: 440px;
+  }
+  .node,
+  .side,
+  .loop {
+    min-height: 0;
+    grid-column: 1 !important;
+  }
+  .node + .node::before {
+    right: auto;
+    left: 28px;
+    top: -31px;
+    width: 1.5px;
+    height: 25px;
+  }
+  .node + .node::after {
+    right: auto;
+    left: 25px;
+    top: -14px;
+    transform: rotate(135deg);
+  }
+  .side::before {
+    left: 28px;
+    height: 24px;
+  }
+  .loop::before {
+    left: 28px;
+    height: 22px;
+  }
+  .loop::after {
+    display: none;
+  }
+  .facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 640px) {
+  body {
+    font-size: 16px;
+  }
+  .wrap {
+    width: calc(100% - 40px);
+  }
+  .top-in {
+    flex-wrap: wrap;
+    height: auto;
+    padding-top: 6px;
+    gap: 0;
+  }
+  .top nav {
+    order: 3;
+    width: 100%;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--line);
+  }
+  .top nav a {
+    padding: 0;
+  }
+  html {
+    scroll-padding-top: 116px;
+  }
+  .hero {
+    padding-top: 36px;
+  }
+  .labels li {
+    line-height: 1.22;
+  }
+  .labels b {
+    font-size: 15px;
+  }
+  .labels span {
+    font-size: 13px;
+  }
+  .agents,
+  .more {
+    padding-bottom: 72px;
+  }
+  .labels li {
+    padding-left: 18px;
+  }
+  .labels li::before {
+    width: 12px;
+  }
+  .shot img {
+    min-height: 200px;
+    object-fit: cover;
+    object-position: left top;
+  }
+  .sync-grid {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+  .dev {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 10px;
+    padding: 14px 14px 18px;
+  }
+  .dev.srv {
+    align-self: auto;
+  }
+  .app {
+    gap: 3.4cqw;
+    aspect-ratio: 0.96;
+  }
+  .ph {
+    --u: 1.6cqw;
+  }
+  .ph:first-child {
+    display: none;
+  }
+  .ph:nth-child(2) {
+    margin-top: 3cqw;
+  }
+  .ph:nth-child(3) {
+    margin-top: 5cqw;
+  }
+  .dev-h {
+    grid-column: 1/-1;
+    margin: 0;
+    flex-direction: row;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .fld select,
+  .fld input {
+    padding: 10px 6px;
+  }
+  .agents {
+    padding-bottom: 112px;
+  }
+  .agents dl {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .time li {
+    grid-template-columns: 1fr;
+  }
+  .tools div {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .case .top-row {
+    grid-template-columns: 1fr;
+  }
+  .case section > div:not(.dia, .sync) {
+    font-size: 17px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+  .again {
+    display: none;
+  }
+}

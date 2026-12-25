@@ -1,0 +1,149 @@
+/* case studies */
+.js .case,
+.js .casemode #home {
+  display: none;
+}
+.js .case.on {
+  display: block;
+}
+html:not(.js) :is(.theme, .again) {
+  display: none;
+}
+html:not(.js) .case section.try {
+  display: none;
+}
+.case {
+  padding-block: 20px 100px;
+}
+.back {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  color: var(--mut);
+}
+.case h1 {
+  font-size: clamp(42px, 5.6vw, 88px);
+  letter-spacing: -0.04em;
+  margin-top: 28px;
+  line-height: 1;
+}
+.case .lede {
+  margin-top: 18px;
+  font-size: clamp(20px, 1.9vw, 28px);
+  color: var(--mut);
+}
+.case .top-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 40px;
+  align-items: end;
+}
+.facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 20px 32px;
+  margin: 44px 0 48px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+.facts dt {
+  color: var(--mut);
+  font-size: 15px;
+}
+.big {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.6fr);
+  gap: 14px clamp(40px, 5vw, 96px);
+}
+.big figcaption {
+  grid-column: 1;
+  grid-row: 1;
+  align-self: end;
+  margin: 0;
+}
+.big img,
+.big .app {
+  grid-column: 2;
+  grid-row: 1;
+}
+.big img {
+  width: 100%;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+}
+.big figcaption,
+.key {
+  color: var(--mut);
+  font-size: 15px;
+  margin-top: 14px;
+  max-width: 56em;
+}
+.case > section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.6fr);
+  gap: 18px clamp(40px, 5vw, 96px);
+  margin-top: 80px;
+}
+.case section h2 {
+  font-size: clamp(24px, 1.9vw, 30px);
+}
+.case section > div:not(.dia, .sync) {
+  max-width: 39em;
+  font-size: 19px;
+  line-height: 1.6;
+}
+.case section p + p,
+.case section ul + p {
+  margin-top: 16px;
+}
+.case section > div li {
+  position: relative;
+  padding-left: 22px;
+  margin-bottom: 8px;
+}
+.case section > div li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.78em;
+  width: 10px;
+  height: 2px;
+  background: var(--acc);
+}
+.case section.wide {
+  display: block;
+}
+.next {
+  margin-top: 96px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+  font-size: clamp(22px, 2vw, 30px);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+.next a {
+  min-height: 48px;
+}
+.uses {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+}
+.uses svg,
+.mini svg {
+  display: block;
+  flex: none;
+}
+.uses ul,
+.mini ul {
+  font-size: 15px;
+  line-height: 1.45;
+}
+.uses li b,
+.mini li b {
+  font-weight: 600;
+}
+.uses li span,
+.mini li span {
+  color: var(--mut);
+}

@@ -1,0 +1,81 @@
+h2 {
+  font-size: clamp(28px, 2.4vw, 38px);
+}
+.work {
+  padding-top: 8px;
+}
+.work h2,
+.more h2,
+.agents h2 {
+  margin-bottom: 28px;
+}
+.proj {
+  padding-bottom: 104px;
+}
+.proj header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+.proj h3 {
+  font-size: 24px;
+}
+.proj h3 a {
+  text-decoration: none;
+}
+.proj h3 a:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--acc);
+}
+.proj header span,
+.ln {
+  color: var(--mut);
+  font-size: 15px;
+  white-space: nowrap;
+}
+.shot {
+  display: block;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: var(--tile);
+  transition: border-color 0.2s;
+}
+.shot img {
+  width: 100%;
+}
+.shot:hover {
+  border-color: var(--ink);
+}
+.body {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px 40px;
+  margin-top: 22px;
+}
+.mine {
+  color: var(--mut);
+}
+.mine b {
+  color: var(--ink);
+  display: block;
+}
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 24px;
+}
+.links a {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  font-weight: 500;
+}
+.body .links {
+  grid-column: 1/-1;
+}
+.mini {
+  display: none;
+}

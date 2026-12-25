@@ -1,0 +1,37 @@
+:root {
+  --bg: #f3f5f6;
+  --surface: #fff;
+  --ink: #14181b;
+  --mut: #535b62;
+  --line: #d5dade;
+  --strong: #aeb6bc;
+  --acc: #c43500;
+  --on-acc: #fff;
+  --tile: #e6eaec;
+  --p-top: #fdfefe;
+  --p-side: #c3cacf;
+  --p-dim: #e9edef;
+  --p-dimside: #d9dfe2;
+  --p-line: #8d979e;
+  --p-edge: #9aa4ab;
+  color-scheme: light;
+  --ff: 'Host Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+:root[data-theme='dark'] {
+  --bg: #0f1214;
+  --surface: #171b1e;
+  --ink: #eef1f3;
+  --mut: #a3abb2;
+  --line: #2a3035;
+  --strong: #4d565d;
+  --acc: #ff7038;
+  --on-acc: #14181b;
+  --tile: #1c2124;
+  --p-top: #3b444a;
+  --p-side: #1d2326;
+  --p-dim: #1e2427;
+  --p-dimside: #14181b;
+  --p-line: #8b969d;
+  --p-edge: #6a757c;
+  color-scheme: dark;
+}

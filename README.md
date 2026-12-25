@@ -1,59 +1,48 @@
-# Portfolio - Ghulam Husnain
+# Portfolio of Ghulam Husnain
 
-A professional, high-performance portfolio website showcasing backend engineering expertise, scalable system design, and full-stack development.
+A personal site: a home page with selected work, and a case study for each of four projects.
+https://portfolio-beta-gold-26.vercel.app/
 
-## 🚀 Overview
+## How it is built
 
-This portfolio is built with **React**, **Vite**, and **GSAP** for smooth, interactive user experiences. It is optimized for performance, achieving 60fps scrolling even on legacy hardware through intelligent animation management and hardware-aware configurations.
+- React 18 and Vite 5, plain JavaScript and plain CSS.
+- Prerendered at build time: `scripts/prerender.mjs` renders the app into `dist/index.html`, and the browser hydrates it.
+- The stack of layers on the home page is a three.js scene (`src/lib/scene.js`), loaded after the page. An SVG drawing is shown until then, and stays if WebGL is missing or fails. Add `?nogl` to the address to see the SVG.
+- Case studies are hash routes (`#millos`, `#olli`, `#wearism`, `#toolvio`), handled by `src/hooks/useNavigation.js` without a router library.
+- Light by default, with a dark theme on the button. Reduced motion is respected.
 
-### Key Highlights:
-- **Backend-First Focus**: Showcases projects involving scalable APIs (Node.js/Express, FastAPI, Spring Boot), database architectures (PostgreSQL, MongoDB), and AI integrations.
-- **Performance Optimized**: Uses `IntersectionObserver` to pause off-screen animations, hardware-accelerated transforms (`translate3d`), and throttled event listeners.
-- **Dynamic Projects Section**: Interactive project cards with real-time links to GitHub source code and live websites.
-- **Modern UI/UX**: Dark-themed aesthetic with vibrant purple accents, custom geometric backgrounds, and smooth scroll transitions.
+## Run it
 
-## 🛠 Tech Stack
-
-- **Frontend**: React, CSS3 (Vanilla), JavaScript (ES6+)
-- **Animations**: GSAP, Lucide React (Icons)
-- **Build Tool**: Vite
-- **Performance Utilities**: custom `smoothScroll`, `performanceConfig`
-
-## 📁 Project Structure
-
-```text
-/
-├── public/                # Static assets (Resume, Project Images)
-├── src/
-│   ├── components/        # UI Sections (Hero, Projects, Experience, Skills, Contact)
-│   ├── styles/            # Component-specific CSS
-│   ├── utils/             # Performance & Scroll utilities
-│   ├── App.jsx            # Main Entry Point
-│   └── main.jsx           # React DOM Rendering
-└── package.json           # Project Dependencies
+```bash
+npm install
+npm run dev       # development server
+npm run build     # production build with prerender, into dist/
+npm run preview   # serve the build
 ```
 
-## 🛠 Getting Started
+## Folders
 
-1. **Clone the repository**:
-   ```bash
-   git clone https://github.com/husnain417/Portfolio.git
-   ```
-2. **Install dependencies**:
-   ```bash
-   npm install
-   ```
-3. **Run in development mode**:
-   ```bash
-   npm run dev
-   ```
-4. **Build for production**:
-   ```bash
-   npm run build
-   ```
+```text
+index.html          page head: title, share tags, theme script
+public/             images, icons, share image, résumé
+scripts/            prerender step
+src/components/     React components
+src/data/           the text and project data
+src/hooks/          navigation, project highlight, 3D scene loading
+src/lib/            3D scene, SVG stack, diagrams, phone screens, sync demo rules
+src/styles/         CSS split by area
+```
 
-## 📩 Contact
+## Change the content
 
-- **Email**: [ihusnain417@gmail.com](mailto:ihusnain417@gmail.com)
-- **LinkedIn**: [ghulam-husnain-48b857315](https://www.linkedin.com/in/ghulam-husnain-48b857315/)
-- **GitHub**: [husnain417](https://github.com/husnain417)
+- `src/data/profile.jsx`: name, navigation, hero, experience, about, contact.
+- `src/data/projects.js`: project cards and the list of more projects.
+- `src/data/cases.jsx`: case study pages.
+- `src/data/layers.js`: which layers of the stack each project uses.
+- `src/data/pictures.js`: project pictures. Each needs `public/img/<name>.webp` and a 960px wide `<name>-960.webp`.
+
+The title, description and share tags are in `index.html`. The site address is set in `vite.config.js`.
+
+## Deploy
+
+Vercel builds and deploys the `main` branch.

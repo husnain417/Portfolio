@@ -27,3 +27,9 @@ yarn-error.log*
 *.swp
 *.swo
 *~
+
+# Private working files (this repository is public)
+prototype-v1/
+prototype-v2/
+site-content.json
+REVAMP-PLAN.md

@@ -1,18 +1,36 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portfolio</title>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
-        rel="stylesheet">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ghulam Husnain, AI engineer</title>
+<meta name="description" content="I'm Husnain, an AI engineer who builds the full stack. I work on the harness around the model: tool calling, skills, context, memory and the agent loop.">
+<link rel="canonical" href="__SITE_URL__">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#f3f5f6">
+<meta property="og:type" content="website">
+<meta property="og:url" content="__SITE_URL__">
+<meta property="og:title" content="Ghulam Husnain, AI engineer">
+<meta property="og:description" content="I'm Husnain, an AI engineer who builds the full stack. I work on the harness around the model: tool calling, skills, context, memory and the agent loop.">
+<meta property="og:image" content="__SITE_URL__og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="I'm Husnain, an AI engineer who builds the full stack, next to a drawing of five stacked layers with a loop of light through them.">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Ghulam Husnain","jobTitle":"AI engineer","url":"__SITE_URL__","sameAs":["https://github.com/husnain417","https://www.linkedin.com/in/ghulam-husnain-48b857315/"]}
+</script>
+<script>
+document.documentElement.classList.add('js');
+// A link to a case study shows it at once, before the app has loaded. The build fills in the ids.
+var h=location.hash.slice(1);
+if(/*CASE_IDS*/[].indexOf(h)>-1)document.head.insertAdjacentHTML('beforeend','<style id="deep">#home{visibility:hidden;height:0;overflow:hidden}#'+h+'{display:block}</style>');
+try{var t=localStorage.getItem('theme');if(t==='dark'){document.documentElement.dataset.theme=t;document.querySelector('meta[name=theme-color]').content='#0f1214'}}catch(e){}
+</script>
 </head>
-
 <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
+<div id="root"></div>
+<script type="module" src="/src/main.jsx"></script>
 </body>
-
 </html>

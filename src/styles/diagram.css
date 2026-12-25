@@ -1,0 +1,99 @@
+/* diagram */
+.dia {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 44px 56px;
+  margin-top: 28px;
+}
+.node,
+.side,
+.loop {
+  position: relative;
+  border: 1px solid var(--strong);
+  border-radius: 8px;
+  background: var(--surface);
+  padding: 18px 18px 20px;
+  min-height: 112px;
+}
+.dia b,
+.dia span {
+  display: block;
+}
+.dia span {
+  color: var(--mut);
+  font-size: 15px;
+  line-height: 1.4;
+  margin-top: 4px;
+}
+.dia .own {
+  border: 2px solid var(--acc);
+}
+.node + .node::before {
+  content: '';
+  position: absolute;
+  right: calc(100% + 10px);
+  top: 50%;
+  width: 36px;
+  height: 1.5px;
+  background: var(--ink);
+}
+.node + .node::after {
+  content: '';
+  position: absolute;
+  right: calc(100% + 10px);
+  top: calc(50% - 3.5px);
+  width: 7px;
+  height: 7px;
+  border: solid var(--ink);
+  border-width: 1.5px 1.5px 0 0;
+  transform: rotate(45deg);
+}
+.side {
+  grid-column: var(--c, 2);
+  min-height: 0;
+}
+.side::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 6px);
+  height: 32px;
+  width: 0;
+  border-left: 1.5px dashed var(--ink);
+}
+.loop {
+  grid-column: 1/-1;
+  min-height: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 16px;
+  align-items: baseline;
+}
+.loop span {
+  margin: 0;
+}
+.loop::before,
+.loop::after {
+  content: '';
+  position: absolute;
+  bottom: calc(100% + 8px);
+  height: 28px;
+  width: 1.5px;
+  background: var(--ink);
+}
+.loop::before {
+  left: 12%;
+}
+.loop::after {
+  right: 12%;
+}
+.loop i {
+  position: absolute;
+  left: calc(12% - 3px);
+  bottom: calc(100% + 28px);
+  width: 7px;
+  height: 7px;
+  border: solid var(--ink);
+  border-width: 1.5px 0 0 1.5px;
+  transform: rotate(45deg);
+}

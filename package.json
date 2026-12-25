@@ -1,19 +1,17 @@
 {
-  "name": "slt-portfolio",
+  "name": "husnain-portfolio",
   "version": "1.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && vite build --ssr src/entry-server.jsx --outDir dist/server && node scripts/prerender.mjs",
     "preview": "vite preview"
   },
   "dependencies": {
-    "@fancyapps/ui": "^5.0.0",
-    "gsap": "^3.12.5",
-    "lucide-react": "^0.563.0",
+    "@fontsource/host-grotesk": "^5.0.0",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
-    "swiper": "^11.0.5"
+    "three": "0.160.0"
   },
   "devDependencies": {
     "@vitejs/plugin-react": "^4.2.1",
