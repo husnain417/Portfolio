@@ -40,21 +40,21 @@
 .agents {
   padding-bottom: 112px;
 }
-.agents dl {
+:is(.agents, .help) dl {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 32px 48px;
 }
-.agents dt {
+:is(.agents, .help) dt {
   font-weight: 600;
   font-size: 19px;
   margin-bottom: 6px;
 }
-.agents dd {
+:is(.agents, .help) dd {
   color: var(--mut);
   max-width: 30em;
 }
-.agents dd a {
+:is(.agents, .help) dd a {
   color: var(--ink);
   font-weight: 500;
   white-space: nowrap;
@@ -86,6 +86,44 @@
   line-height: 1.4;
   max-width: 30em;
   letter-spacing: -0.01em;
+}
+/* Eye places and sizes are shares of the picture. */
+.avatar {
+  position: relative;
+  width: min(100%, 280px);
+  margin-top: 28px;
+  border-radius: 10px;
+  overflow: hidden;
+}
+.avatar i {
+  position: absolute;
+  left: 37.55%;
+  top: 55.09%;
+  width: 5.1%;
+  height: 10.7%;
+  margin: -5.35% 0 0 -2.55%;
+  border-radius: 99px;
+  background: linear-gradient(100deg, #2c2625, #1b1716 60%);
+  transform: translate(calc(var(--x, 0) * 26%), calc(var(--y, 0) * 9%)) rotate(-6.5deg);
+  transition: transform 0.18s ease-out;
+}
+.avatar i + i {
+  left: 63.08%;
+  top: 53.33%;
+  rotate: 3.5deg;
+}
+.avatar.awake i {
+  animation: blink 5.2s infinite;
+}
+@keyframes blink {
+  0%,
+  94%,
+  100% {
+    scale: 1 1;
+  }
+  97% {
+    scale: 1 0.06;
+  }
 }
 .tools {
   margin-top: 44px;

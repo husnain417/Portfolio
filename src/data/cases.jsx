@@ -28,7 +28,7 @@ export const CASES = [
     sections: [
       {
         type: 'text',
-        heading: 'The problem',
+        heading: 'Can a shop trust a price an AI worked out?',
         body: (
           <>
             <p>
@@ -86,7 +86,7 @@ export const CASES = [
     sections: [
       {
         type: 'text',
-        heading: 'The problem',
+        heading: 'How do you get insured when you work for yourself?',
         body: (
           <p>
             Freelancers and one-person businesses often need cover before a client will hire them. Olli puts choosing, buying and managing
@@ -137,7 +137,7 @@ export const CASES = [
     sections: [
       {
         type: 'text',
-        heading: 'The problem',
+        heading: 'Why buy more when the wardrobe is already full?',
         body: (
           <p>
             Most people can't remember everything in their wardrobe, so they wear the same few things and buy more. Wearism builds the
@@ -196,7 +196,7 @@ export const CASES = [
     sections: [
       {
         type: 'text',
-        heading: 'The problem',
+        heading: 'What happens when two people edit the same job offline?',
         body: (
           <p>
             A field service business keeps changing what it records about customers, jobs and invoices. Each change normally means new code

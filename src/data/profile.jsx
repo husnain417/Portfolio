@@ -66,6 +66,7 @@ export const EXPERIENCE = {
 
 export const ABOUT = {
   heading: 'About',
+  avatar: 'A cartoon figure of Husnain in a dark suit and tie.',
   say: "I'm an AI engineer from Islamabad and a 2026 graduate of FAST NUCES. I like working across the whole stack, and testing things until they behave the way a user expects.",
   tools: [
     ['AI', 'Agent harnesses, MCP, LangGraph, Google Gemini, PyTorch, YOLOv11, OpenCV'],
@@ -74,6 +75,34 @@ export const ABOUT = {
     ['Backend', 'Node.js, Express, NestJS, Fastify, FastAPI, Spring Boot, .NET, Celery'],
     ['Data', 'PostgreSQL, MongoDB, MySQL, Redis, Supabase'],
     ['Cloud', 'Docker, GitHub Actions, AWS (EC2, S3, Lambda)'],
+  ],
+}
+
+export const HELP = {
+  heading: 'What I can help with',
+  items: [
+    [
+      'AI agents and their tools',
+      <>
+        {'Giving an agent the tools, context and checks it needs to do real work in your product, including MCP servers. '}
+        <a href="#millos">See MillOS</a>
+      </>,
+    ],
+    [
+      'Web apps, end to end',
+      <>
+        {'From the database to the screen: sign-in, roles, dashboards and payments. '}
+        <a href="#olli">See Olli Insure</a>
+      </>,
+    ],
+    [
+      'Backends and APIs',
+      <>
+        {'APIs that hold up when things go wrong: offline sync, audit history, background jobs and rate limits. '}
+        <a href="#toolvio">See Toolvio</a>
+      </>,
+    ],
+    ['Audits and fixes', 'I use your app the way a customer would, list what breaks, fix it and check that it stays fixed.'],
   ],
 }
 

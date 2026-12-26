@@ -2,6 +2,7 @@ import About from './About'
 import Agents from './Agents'
 import Contact from './Contact'
 import Experience from './Experience'
+import Help from './Help'
 import Hero from './Hero'
 import MoreProjects from './MoreProjects'
 import StackRail from './StackRail'
@@ -19,6 +20,7 @@ export default function Home() {
       </div>
       <Experience />
       <About />
+      <Help />
       <Contact />
     </main>
   )

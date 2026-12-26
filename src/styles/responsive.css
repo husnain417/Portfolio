@@ -217,7 +217,7 @@
   .agents {
     padding-bottom: 112px;
   }
-  .agents dl {
+  :is(.agents, .help) dl {
     grid-template-columns: 1fr;
     gap: 28px;
   }
@@ -243,6 +243,7 @@
 @media (prefers-reduced-motion: reduce) {
   * {
     transition: none !important;
+    animation: none !important;
   }
   .again {
     display: none;
