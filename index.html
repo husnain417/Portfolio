@@ -1,10 +1,10 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ghulam Husnain, AI engineer</title>
-<meta name="description" content="I'm Husnain, an AI engineer who builds the full stack. I work on the harness around the model: tool calling, skills, context, memory and the agent loop.">
+<meta name="description" content="I'm Husnain, an AI engineer who builds the full stack. I turn ideas into working products, with AI built in: the agents, the backend and the interface.">
 <link rel="canonical" href="__SITE_URL__">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -12,25 +12,424 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="__SITE_URL__">
 <meta property="og:title" content="Ghulam Husnain, AI engineer">
-<meta property="og:description" content="I'm Husnain, an AI engineer who builds the full stack. I work on the harness around the model: tool calling, skills, context, memory and the agent loop.">
+<meta property="og:description" content="I'm Husnain, an AI engineer who builds the full stack. I turn ideas into working products, with AI built in: the agents, the backend and the interface.">
 <meta property="og:image" content="__SITE_URL__og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="I'm Husnain, an AI engineer who builds the full stack, next to a drawing of five stacked layers with a loop of light through them.">
+<meta property="og:image:alt" content="I'm Husnain, an AI engineer who builds the full stack. A cartoon figure of Husnain at a desk, lit by an orange lamp.">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"Ghulam Husnain","jobTitle":"AI engineer","url":"__SITE_URL__","sameAs":["https://github.com/husnain417","https://www.linkedin.com/in/ghulam-husnain-48b857315/"]}
 </script>
-<script>
-document.documentElement.classList.add('js');
-// A link to a case study shows it at once, before the app has loaded. The build fills in the ids.
-var h=location.hash.slice(1);
-if(/*CASE_IDS*/[].indexOf(h)>-1)document.head.insertAdjacentHTML('beforeend','<style id="deep">#home{visibility:hidden;height:0;overflow:hidden}#'+h+'{display:block}</style>');
-try{var t=localStorage.getItem('theme');if(t==='dark'){document.documentElement.dataset.theme=t;document.querySelector('meta[name=theme-color]').content='#0f1214'}}catch(e){}
-</script>
+<link rel="stylesheet" href="/src/styles/site.css">
+<link rel="stylesheet" href="/src/styles/sections.css">
 </head>
 <body>
-<div id="root"></div>
-<script type="module" src="/src/main.jsx"></script>
+<div class="site" data-theme="light" tabindex="-1">
+<script>
+// Before the first paint: the layout with the 3D room, and the saved theme.
+var site=document.querySelector('.site');site.classList.add('gl');
+try{if(localStorage.getItem('theme')==='dark')site.dataset.theme='dark'}catch(e){}
+</script>
+<a class="skip" href="#work">Skip to the work</a>
+<div class="back"></div>
+<div class="over"></div>
+<div class="scroll" aria-hidden="true"><i></i></div>
+<header class="bar">
+  <div class="bar-in">
+    <a class="brand" href="#top">Ghulam Husnain</a>
+    <nav aria-label="Main"><a href="#work">Work</a><a href="#experience">Experience</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+    <button class="theme" type="button" aria-label="Turn the lights off">
+      <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><circle cx="10" cy="10" r="7.2" fill="none" stroke="currentColor" stroke-width="1.6"></circle><path d="M10 2.8a7.2 7.2 0 0 1 0 14.400z" fill="currentColor"></path></svg>
+    </button>
+  </div>
+</header>
+
+<main class="page">
+<div class="room">
+  <div class="pin">
+    <div class="stage">
+      <canvas aria-hidden="true"></canvas>
+      <div class="lampbar"><span class="hint">The lamp follows you</span><button type="button" class="lampswitch">Turn it off</button></div>
+    </div>
+  </div>
+
+  <section class="hero" id="top">
+    <div class="say">
+      <h1>I'm Husnain, an AI&nbsp;engineer who builds the full stack.</h1>
+      <p class="lede">I turn ideas into working products, with AI built in. I work on every part: the agents, the backend and the interface.</p>
+      <p class="now">Now at Z360, working on MillOS. Islamabad, Pakistan.</p>
+      <p class="go-row"><a class="btn solid" href="#work">See the work</a><a class="btn" href="/assets/projects/Husnain_resume.pdf" target="_blank" rel="noopener">Résumé (PDF)</a></p>
+    </div>
+    <img class="still" src="/img/portrait.webp" width="1024" height="1024" loading="lazy" alt="A cartoon figure of Husnain in a suit.">
+  </section>
+
+  <section class="works" id="work" aria-labelledby="wh">
+    <div class="head">
+      <h2 id="wh">Selected work</h2>
+      <nav aria-label="Projects"><a href="#millos">MillOS</a><a href="#olli">Olli Insure</a><a href="#wearism">Wearism</a><a href="#toolvio">Toolvio</a></nav>
+    </div>
+    <div class="cards">
+    <article id="millos">
+      <h3>MillOS <span>2026 to now</span></h3>
+      <p>An AI estimating workspace for millwork shops. It reads a bid package, measures the drawings and drafts the estimate for a person to check.</p>
+      <dl>
+        <dt>My part</dt><dd>Features and fixes across the frontend, backend and agent harness, including pricing and chat. I also built the actions behind Milli, its voice assistant, and updated the Help Center.</dd>
+      </dl>
+      <p class="acts"><a class="go" href="#millos" data-case="millos" aria-label="Read the MillOS case study">Read the case study</a><a class="visit" href="https://millos.ai/" target="_blank" rel="noopener">Visit millos.ai</a></p>
+      <a class="shot" href="#millos" data-case="millos" tabindex="-1"><img src="/img/millos.webp" width="1611" height="1070" alt="Takeoff Studio in MillOS: an elevation drawing with coloured measurements above a list of cabinets, countertops and quantities."></a>
+    </article>
+    <article id="olli">
+      <h3>Olli Insure <span>2026</span></h3>
+      <p>Business insurance for people who work for themselves. They get a quote, buy the policy and pay in one place.</p>
+      <dl>
+        <dt>My part</dt><dd>Frontend and backend features, plus most of my QA work: testing user flows and checking screens against the design.</dd>
+        <dt>Built with</dt><dd>Next.js, Node.js, PostgreSQL on PlanetScale</dd>
+      </dl>
+      <p class="acts"><a class="go" href="#olli" data-case="olli" aria-label="Read the Olli Insure case study">Read the case study</a><a class="visit" href="https://olli.insure" target="_blank" rel="noopener">Visit olli.insure</a></p>
+      <a class="shot" href="#olli" data-case="olli" tabindex="-1"><img src="/img/olli.webp" width="1800" height="1125" alt="The General Liability page on Olli, with limits, deductible and a Get Your Quote button."></a>
+    </article>
+    <article id="wearism">
+      <h3>Wearism <span>2025 to 2026</span></h3>
+      <p>A fashion app that turns photos of your clothes into a digital wardrobe, then suggests outfits from what you already own.</p>
+      <dl>
+        <dt>My part</dt><dd>Backend APIs, async processing, marketplace and social features, connected to the React Native app.</dd>
+        <dt>Built with</dt><dd>Fastify, FastAPI, Celery, React Native, YOLOv11, PyTorch, PostgreSQL, MongoDB, Redis</dd>
+      </dl>
+      <p class="acts"><a class="go" href="#wearism" data-case="wearism" aria-label="Read the Wearism case study">Read the case study</a><a class="visit" href="https://www.thewearism.com" target="_blank" rel="noopener">Visit thewearism.com</a></p>
+      <a class="shot" href="#wearism" data-case="wearism" tabindex="-1"><img src="/img/wearism.webp" width="1800" height="1204" alt="Three Wearism phone screens: a social feed of outfits, today's suggested look, and a request to swap clothes."></a>
+    </article>
+    <article id="toolvio">
+      <h3>Toolvio <span>2025</span></h3>
+      <p>A backend where you describe a data type in JSON and get working APIs at once, with offline sync for people in the field.</p>
+      <dl>
+        <dt>My part</dt><dd>Audit logging, offline sync, conflict handling and schema versioning.</dd>
+        <dt>Built with</dt><dd>Node.js, Express, MongoDB, Redis, Docker Compose</dd>
+        <dt>Picture</dt><dd>Concept screens for the technician's app.</dd>
+      </dl>
+      <p class="acts"><a class="go" href="#toolvio" data-case="toolvio" aria-label="Read the Toolvio case study">Read the case study</a><a class="visit" href="https://github.com/husnain417/Toolvio_Backend" target="_blank" rel="noopener">Read the code</a></p>
+      <a class="shot" href="#toolvio" data-case="toolvio" tabindex="-1"><img src="/img/toolvio.webp" width="1500" height="1000" alt="Three concept phone screens: today's jobs while offline, a finished job with its map, checklist and photos, and a sync screen where one edit clashes with a job the office deleted."></a>
+    </article>
+    </div>
+  </section>
+</div>
+
+<div class="lo" data-lower>
+  <section class="lo-sec lo-agents" id="agents" aria-labelledby="lo-agents">
+    <div class="lo-left">
+      <h2 id="lo-agents">How I work on agents</h2>
+      <dl class="lo-parts">
+        <div data-part="harness"><dt>Agent harness</dt><dd>At MillOS I work on the harness: the code around the model that gives it tools and keeps a run on track. <a href="#millos" data-case="millos">See MillOS</a></dd></div>
+        <div data-part="tools"><dt>Tool calling and MCP</dt><dd>I build tools that agents can call, including MCP tools for project management and for a marketing team.</dd></div>
+        <div data-part="context" class="on"><dt>Skills, context and memory</dt><dd>I manage which skills an agent loads, what goes into its context, and what it keeps in memory.</dd></div>
+        <div data-part="loop"><dt>The loop</dt><dd>An agent plans, calls a tool, reads the result and goes again. I work on keeping that loop on task.</dd></div>
+      </dl>
+    </div>
+    <div class="lo-loop" data-loop role="group" aria-label="How Milli deletes a line, step by step">
+      <div class="lo-ring">
+        <svg viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="180"></circle><g class="lo-hand"><path d="M20 200A180 180 0 0 1 200 20"></path><circle cx="200" cy="20" r="9"></circle></g></svg>
+        <span class="lo-stop on" data-stop="0">Plan</span>
+        <span class="lo-stop" data-stop="1">Call a tool</span>
+        <span class="lo-stop" data-stop="2">Read the result</span>
+        <span class="lo-stop" data-stop="3">Go again</span>
+        <div class="lo-core">
+          <p data-say aria-live="polite">First she finds the line you mean.</p>
+          <button type="button" class="lo-btn main" data-step>Next step</button>
+        </div>
+      </div>
+      <div class="lo-context">
+        <h3>You ask Milli to delete a line</h3>
+        <ol data-context><li><b>You</b> Delete the second base cabinet</li><li class="new"><b>Plan</b> Find the line</li></ol>
+        <p class="lo-note">How Milli, the voice assistant in MillOS, handles a request. The request itself is an example.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="lo-sec lo-more" id="more" aria-labelledby="lo-more">
+    <h2 id="lo-more">More projects</h2>
+    <ul>
+      <li>
+        <h3>Release Readiness Agent</h3>
+        <div class="lo-what"><p>An AI agent that reviews a pull request before release, flags risky changes and suggests a rollback plan.</p><p class="lo-with"><span class="lo-sr">Built with </span>LangGraph, deepagents, FastAPI, Next.js, Supabase, Docker</p></div>
+        <p class="lo-when">Jul 2026</p>
+        <p class="lo-links"><a href="https://github.com/husnain417/Release-Readiness-Agent" target="_blank" rel="noopener" aria-label="Code for the Release Readiness Agent">Code</a></p>
+      </li>
+      <li>
+        <h3>The Small Web</h3>
+        <div class="lo-what"><p>A small browser with its own web, where people publish, search and visit sandboxed pages.</p><p class="lo-with"><span class="lo-sr">Built with </span>Next.js, NestJS, MongoDB</p></div>
+        <p class="lo-when">Dec 2026</p>
+        <p class="lo-links"><a href="https://www.loom.com/share/f329ea916e394956baefe82b6a47e3cb" target="_blank" rel="noopener" aria-label="Video walkthrough of The Small Web">Video</a><a href="https://github.com/husnain417/small-web" target="_blank" rel="noopener" aria-label="Code for The Small Web">Code</a></p>
+      </li>
+      <li>
+        <h3>Client OS</h3>
+        <div class="lo-what"><p>Contracts, e-signing, invoices and intake for client work. I built contract templates with short codes, the signing flow, Stripe subscriptions and the client views.</p><p class="lo-with"><span class="lo-sr">Built with </span>Next.js, PostgreSQL, Stripe, deployed on AWS</p></div>
+        <p class="lo-when">2026</p>
+        <p class="lo-links"></p>
+      </li>
+      <li>
+        <h3>Marketing MCP plugin</h3>
+        <div class="lo-what"><p>Gives a marketing team AI tools for planning, leads and reports. I worked on lead management, weekly reports and recurring workflows.</p><p class="lo-with"><span class="lo-sr">Built with </span>MCP tools</p></div>
+        <p class="lo-when">2026</p>
+        <p class="lo-links"></p>
+      </li>
+      <li>
+        <h3>Rate limiter service</h3>
+        <div class="lo-what"><p>Token bucket and sliding window limits. Each token bucket check runs as one Lua script in Redis, so parallel requests can't slip past.</p><p class="lo-with"><span class="lo-sr">Built with </span>C#, .NET, Redis, Lua</p></div>
+        <p class="lo-when">Jun 2026</p>
+        <p class="lo-links"><a href="https://github.com/husnain417/Bucket-Rate-Limiter-Service" target="_blank" rel="noopener" aria-label="Code for the rate limiter service">Code</a></p>
+      </li>
+      <li>
+        <h3>Steth</h3>
+        <div class="lo-what"><p>Online store for medical wear. I built nearly all of the backend and the admin panel: orders, student verification and dashboards.</p><p class="lo-with"><span class="lo-sr">Built with </span>Next.js, React, Node.js, Express, MongoDB</p></div>
+        <p class="lo-when">2025 to 2026</p>
+        <p class="lo-links"><a href="https://stethset.com/" target="_blank" rel="noopener" aria-label="Site of the Steth store">Site</a></p>
+      </li>
+    </ul>
+  </section>
+
+  <section class="lo-sec lo-exp" id="experience" aria-labelledby="lo-exp">
+    <h2 id="lo-exp">Experience</h2>
+    <div class="lo-time">
+      <p class="lo-month" aria-hidden="true"><span>Jan 2023</span></p>
+      <p class="lo-years" aria-hidden="true"><span style="left:9.43%">2023</span><span style="left:32.08%">2024</span><span style="left:54.72%">2025</span><span style="left:77.36%">2026</span></p>
+      <ol>
+      <li class="current">
+        <div class="lo-role"><h3>Software Developer <span>Z360</span></h3><p class="lo-when">Sep 2026 to now</p><p>Features and fixes on MillOS across the frontend, backend and agent harness, the actions behind its voice assistant, Milli, and the Help Center. Before that, Client OS, a marketing MCP plugin and Project OS.</p></div>
+        <div class="lo-span" aria-hidden="true"><i style="left:92.45%;width:7.55%"></i><b style="right:-0.00%">Sep 2026 to now</b></div>
+      </li>
+      <li class="job">
+        <div class="lo-role"><h3>Full Stack Developer <span>Olli Insure</span></h3><p class="lo-when">Mar to Sep 2026</p><p>Frontend and backend features for a multi-tenant insurance platform, and QA: testing user flows and checking screens against the design.</p></div>
+        <div class="lo-span" aria-hidden="true"><i style="left:81.13%;width:13.21%"></i><b style="right:5.66%">Mar 2026 to Sep 2026</b></div>
+      </li>
+      <li class="job">
+        <div class="lo-role"><h3>Full Stack Developer <span>Rubrix Code</span></h3><p class="lo-when">Nov 2024 to Mar 2026</p><p>More than eight web applications for clients in Node.js, React, Next.js and MongoDB, with JWT sign-in and role-based access.</p></div>
+        <div class="lo-span" aria-hidden="true"><i style="left:50.94%;width:32.08%"></i><b style="left:50.94%">Nov 2024 to Mar 2026</b></div>
+      </li>
+      <li class="job">
+        <div class="lo-role"><h3>Backend Intern <span>Sofit Consultancy</span></h3><p class="lo-when">Jun to Aug 2023</p><p>APIs and transaction workflows for a banking application.</p></div>
+        <div class="lo-span" aria-hidden="true"><i style="left:18.87%;width:5.66%"></i><b style="left:18.87%">Jun 2023 to Aug 2023</b></div>
+      </li>
+      <li class="study">
+        <div class="lo-role"><h3>BS Software Engineering <span>FAST NUCES, Islamabad</span></h3><p class="lo-when">Aug 2022 to Jun 2026</p></div>
+        <div class="lo-span" aria-hidden="true"><i style="left:0.00%;width:88.68%"></i><b style="left:0.00%">Aug 2022 to Jun 2026</b></div>
+      </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="lo-about" id="about" aria-labelledby="lo-about">
+    <div class="lo-sec">
+      <h2 id="lo-about">About</h2>
+      <p class="lo-say">I'm an AI engineer from Islamabad and a 2026 graduate of FAST NUCES. I like working across the whole stack, and testing things until they behave the way a user expects.</p>
+      <div class="lo-map" data-map>
+        <svg class="lo-wires" aria-hidden="true"></svg>
+        <div class="lo-tools">
+        <div class="lo-kind"><h3>AI</h3><ul><li><button type="button" data-tool="Agent harnesses" aria-pressed="false">Agent harnesses</button></li><li><button type="button" data-tool="MCP" aria-pressed="false">MCP</button></li><li><button type="button" data-tool="LangGraph" aria-pressed="false">LangGraph</button></li><li><span>Google Gemini</span></li><li><button type="button" data-tool="PyTorch" aria-pressed="false">PyTorch</button></li><li><button type="button" data-tool="YOLOv11" aria-pressed="false">YOLOv11</button></li><li><span>OpenCV</span></li></ul></div>
+        <div class="lo-kind"><h3>Languages</h3><ul><li><span>TypeScript</span></li><li><span>JavaScript</span></li><li><span>Python</span></li><li><span>Java</span></li><li><button type="button" data-tool="C#" aria-pressed="false">C#</button></li><li><span>C++</span></li></ul></div>
+        <div class="lo-kind"><h3>Frontend</h3><ul><li><button type="button" data-tool="React" aria-pressed="false">React</button></li><li><button type="button" data-tool="Next.js" aria-pressed="false">Next.js</button></li><li><button type="button" data-tool="React Native" aria-pressed="false">React Native</button></li><li><span>HTML</span></li><li><span>CSS</span></li><li><span>Figma</span></li></ul></div>
+        <div class="lo-kind"><h3>Backend</h3><ul><li><button type="button" data-tool="Node.js" aria-pressed="false">Node.js</button></li><li><button type="button" data-tool="Express" aria-pressed="false">Express</button></li><li><button type="button" data-tool="NestJS" aria-pressed="false">NestJS</button></li><li><button type="button" data-tool="Fastify" aria-pressed="false">Fastify</button></li><li><button type="button" data-tool="FastAPI" aria-pressed="false">FastAPI</button></li><li><span>Spring Boot</span></li><li><button type="button" data-tool=".NET" aria-pressed="false">.NET</button></li><li><button type="button" data-tool="Celery" aria-pressed="false">Celery</button></li></ul></div>
+        <div class="lo-kind"><h3>Data</h3><ul><li><button type="button" data-tool="PostgreSQL" aria-pressed="false">PostgreSQL</button></li><li><button type="button" data-tool="MongoDB" aria-pressed="false">MongoDB</button></li><li><span>MySQL</span></li><li><button type="button" data-tool="Redis" aria-pressed="false">Redis</button></li><li><button type="button" data-tool="Supabase" aria-pressed="false">Supabase</button></li></ul></div>
+        <div class="lo-kind"><h3>Cloud</h3><ul><li><button type="button" data-tool="Docker" aria-pressed="false">Docker</button></li><li><span>GitHub Actions</span></li><li><button type="button" data-tool="AWS" aria-pressed="false">AWS (EC2, S3, Lambda)</button></li></ul></div>
+        </div>
+        <div class="lo-used">
+          <h3>Projects</h3>
+          <ul>
+          <li><button type="button" data-uses="Agent harnesses" aria-pressed="false">MillOS</button></li>
+          <li><button type="button" data-uses="LangGraph, Next.js, Docker, FastAPI, Supabase" aria-pressed="false">Release Readiness Agent</button></li>
+          <li><button type="button" data-uses="Next.js, Node.js, PostgreSQL" aria-pressed="false">Olli Insure</button></li>
+          <li><button type="button" data-uses="YOLOv11, PyTorch, React Native, Fastify, FastAPI, Celery, PostgreSQL, MongoDB, Redis" aria-pressed="false">Wearism</button></li>
+          <li><button type="button" data-uses="Docker, Node.js, Express, MongoDB, Redis" aria-pressed="false">Toolvio</button></li>
+          <li><button type="button" data-uses="Next.js, PostgreSQL, AWS" aria-pressed="false">Client OS</button></li>
+          <li><button type="button" data-uses="MCP" aria-pressed="false">Marketing MCP plugin</button></li>
+          <li><button type="button" data-uses="Next.js, NestJS, MongoDB" aria-pressed="false">The Small Web</button></li>
+          <li><button type="button" data-uses="C#, .NET, Redis" aria-pressed="false">Rate limiter service</button></li>
+          <li><button type="button" data-uses="Next.js, React, Node.js, Express, MongoDB" aria-pressed="false">Steth</button></li>
+          </ul>
+        </div>
+        <p class="lo-note" data-told role="status">Pick a tool to see where I used it, or a project to see what it runs on.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="lo-sec lo-help" id="help" aria-labelledby="lo-help">
+    <h2 id="lo-help">What I can help with</h2>
+    <ul>
+      <li>
+        <span class="lo-crop top"><img src="/img/millos-960.webp" alt="" loading="lazy"></span>
+        <h3>AI agents and their tools</h3>
+        <p>Giving an agent the tools, context and checks it needs to do real work in your product, including MCP servers.</p>
+        <a class="lo-go" href="#millos" data-case="millos">See MillOS</a>
+      </li>
+      <li>
+        <span class="lo-crop top"><img src="/img/olli-960.webp" alt="" loading="lazy"></span>
+        <h3>Web apps, end to end</h3>
+        <p>From the database to the screen: sign-in, roles, dashboards and payments.</p>
+        <a class="lo-go" href="#olli" data-case="olli">See Olli Insure</a>
+      </li>
+      <li>
+        <span class="lo-crop sync"><img src="/img/toolvio.webp" alt="" loading="lazy"></span>
+        <h3>Backends and APIs</h3>
+        <p>APIs that hold up when things go wrong: offline sync, audit history, background jobs and rate limits.</p>
+        <a class="lo-go" href="#toolvio" data-case="toolvio">See Toolvio</a>
+      </li>
+      <li>
+        <span class="lo-crop low"><img src="/img/olli-960.webp" alt="" loading="lazy"></span>
+        <h3>QA and fixes</h3>
+        <p>I use your app the way a customer would, list what breaks, fix it and check that it stays fixed.</p>
+        <a class="lo-go" href="#olli" data-case="olli">See my part in Olli</a>
+      </li>
+    </ul>
+  </section>
+
+  <section class="lo-contact" id="contact" aria-labelledby="lo-contact">
+    <div class="endslot"></div>
+    <div class="contact-text">
+      <h2 id="lo-contact">Contact</h2>
+      <p class="lo-say">Open to AI and full-stack engineering roles, and to freelance work.</p>
+      <p class="lo-mail"><a href="mailto:ihusnain417@gmail.com" data-mail>ihusnain417@gmail.com</a></p>
+      <p class="lo-acts"><button type="button" class="lo-btn main" data-copy>Copy email</button><span class="lo-sr" role="status" data-copied></span><a href="https://github.com/husnain417" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/ghulam-husnain-48b857315/" target="_blank" rel="noopener">LinkedIn</a><a href="/assets/projects/Husnain_resume.pdf" target="_blank" rel="noopener">Résumé (PDF)</a></p>
+      <p class="lo-foot">Ghulam Husnain, Islamabad, Pakistan</p>
+    </div>
+  </section>
+</div>
+</main>
+<div class="cases" data-cases>
+<article class="case" id="case-millos" aria-labelledby="case-millos-h" hidden>
+  <div class="cs-in">
+    <div class="cs-top">
+      <div class="cs-head">
+        <button type="button" class="cs-back" data-case-close><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M12.5 4.500 7 10l5.500 5.500"></path></svg>Back to work</button>
+        <h2 id="case-millos-h" tabindex="-1">MillOS</h2>
+        <p class="cs-lede">An AI estimator for commercial millwork and casework shops.</p>
+        <dl><div><dt>Role</dt><dd>AI and full stack, at Z360</dd></div><div><dt>When</dt><dd>2026 to now</dd></div><div><dt>Team</dt><dd>10 to 15 people</dd></div><div><dt>Links</dt><dd><a href="https://millos.ai/" target="_blank" rel="noopener">millos.ai</a></dd></div></dl>
+      </div>
+      <figure><img class="case-pic" src="/img/millos.webp" width="1611" height="1070" alt="Takeoff Studio in MillOS: an elevation drawing with coloured measurements above a list of cabinets, countertops and quantities."><figcaption>Takeoff Studio, as shown on the public MillOS site.</figcaption></figure>
+    </div>
+    <section>
+      <h3>Can a shop trust a price an AI worked out?</h3>
+      <div class="cs-body"><p>Millwork shops pass on jobs they could build because nobody has time to price them. A bid package can hold hundreds of drawing and specification pages, and every cabinet, countertop and trim run has to be found, measured and priced.</p><p>MillOS gives that work to an AI estimator. The hard part is trust: a shop has to be able to check each number before it sends a bid.</p></div>
+    </section>
+    <section>
+      <h3>My part</h3>
+      <div class="cs-body"><ul><li>Finding and fixing bugs on the frontend and the backend, from design issues to cleanup jobs that could remove files still in use.</li><li>Features in the agent harness, pricing and chat. The harness is the code around the model that gives it tools and keeps a run on track.</li><li>The Help Center: old guides removed, the rest brought up to date, and videos to teach the product.</li></ul></div>
+    </section>
+    <section>
+      <h3>Milli, the voice assistant</h3>
+      <div class="cs-body"><p>I built the part of Milli that gets work done. An estimator can ask her to change a quantity or a price, delete a line and bring it back, update product prices and rates, open a page or start an estimate, just by speaking.</p><p>She asks before anything that deletes or sends, records every change so it can be undone, and only says "done" when it really is. A teammate built how she understands and talks. I joined both halves and tested them live across the app. Milli is still in development.</p></div>
+    </section>
+    <section class="wide">
+      <h3>How it fits together</h3>
+      <div class="cs-dia" role="img" aria-label="A bid package goes to the agent harness, which measures and prices the work, produces a workbook and proposal, and hands them to an estimator to check."><div class="node"><b>Bid package</b><span>Drawings, specs, addenda</span></div><div class="node own"><b>Agent harness</b><span>Plans, calls tools, asks questions</span></div><div class="node"><b>Takeoff and pricing</b><span>Measures drawings, uses the shop's rates</span></div><div class="node"><b>Workbook and proposal</b><span>An estimator checks and sends</span></div></div>
+      <div class="cs-under"><p class="cs-key">The marked box is the harness I work on. Drawn from the public product description.</p><button type="button" class="lo-btn" data-replay>Replay the path</button></div>
+    </section>
+    <nav class="cs-next" aria-label="Next case study"><a href="#olli" data-case="olli"><span>Next</span><b>Olli Insure</b><svg viewBox="0 0 40 24" width="60" height="36" aria-hidden="true"><path d="M2 12h34M27 3l9 9-9 9"></path></svg></a></nav>
+  </div>
+</article>
+<article class="case" id="case-olli" aria-labelledby="case-olli-h" hidden>
+  <div class="cs-in">
+    <div class="cs-top">
+      <div class="cs-head">
+        <button type="button" class="cs-back" data-case-close><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M12.5 4.500 7 10l5.500 5.500"></path></svg>Back to work</button>
+        <h2 id="case-olli-h" tabindex="-1">Olli Insure</h2>
+        <p class="cs-lede">Business insurance for people who work for themselves.</p>
+        <dl><div><dt>Role</dt><dd>Full Stack Developer</dd></div><div><dt>When</dt><dd>March to September 2026</dd></div><div><dt>Team</dt><dd>10 to 15 people</dd></div><div><dt>Built with</dt><dd>Next.js, Node.js, PostgreSQL, PlanetScale</dd></div><div><dt>Links</dt><dd><a href="https://olli.insure" target="_blank" rel="noopener">olli.insure</a></dd></div></dl>
+      </div>
+      <figure><img class="case-pic" src="/img/olli.webp" width="1800" height="1125" alt="The General Liability page on Olli, with limits, deductible and a Get Your Quote button."><figcaption>A public coverage page. The signed-in quote and payment screens are private.</figcaption></figure>
+    </div>
+    <section>
+      <h3>How do you get insured when you work for yourself?</h3>
+      <div class="cs-body"><p>Freelancers and one-person businesses often need cover before a client will hire them. Olli puts choosing, buying and managing that cover in one place. The platform is multi-tenant, so each customer's data has to stay separate.</p></div>
+    </section>
+    <section>
+      <h3>My part</h3>
+      <div class="cs-body"><p>I built features on both the frontend and the backend of a platform that handles quotes, policies and payments. This is also where I did most of my QA work: testing user flows and checking screens against the design.</p></div>
+    </section>
+    <section class="wide">
+      <h3>How it fits together</h3>
+      <div class="cs-dia" role="img" aria-label="A customer uses the Next.js web app, which calls a Node.js backend for quotes, policies and payments, stored in PostgreSQL on PlanetScale."><div class="node"><b>Customer</b><span>Quote, policy, payment</span></div><div class="node own"><b>Web app</b><span>Next.js</span></div><div class="node own"><b>Backend</b><span>Node.js, quote and policy flows</span></div><div class="node"><b>Database</b><span>PostgreSQL on PlanetScale</span></div></div>
+      <div class="cs-under"><p class="cs-key">Marked boxes are the parts I worked on.</p><button type="button" class="lo-btn" data-replay>Replay the path</button></div>
+    </section>
+    <nav class="cs-next" aria-label="Next case study"><a href="#wearism" data-case="wearism"><span>Next</span><b>Wearism</b><svg viewBox="0 0 40 24" width="60" height="36" aria-hidden="true"><path d="M2 12h34M27 3l9 9-9 9"></path></svg></a></nav>
+  </div>
+</article>
+<article class="case" id="case-wearism" aria-labelledby="case-wearism-h" hidden>
+  <div class="cs-in">
+    <div class="cs-top">
+      <div class="cs-head">
+        <button type="button" class="cs-back" data-case-close><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M12.5 4.500 7 10l5.500 5.500"></path></svg>Back to work</button>
+        <h2 id="case-wearism-h" tabindex="-1">Wearism</h2>
+        <p class="cs-lede">Outfits from the clothes you already own.</p>
+        <dl><div><dt>Role</dt><dd>Backend and app integration</dd></div><div><dt>When</dt><dd>2025 to 2026</dd></div><div><dt>Built with</dt><dd>React Native, Fastify, FastAPI, Celery, YOLOv11, PyTorch, PostgreSQL, MongoDB, Redis</dd></div><div><dt>Links</dt><dd><a href="https://www.thewearism.com" target="_blank" rel="noopener">thewearism.com</a></dd></div></dl>
+      </div>
+      <figure><img class="case-pic" src="/img/wearism.webp" width="1800" height="1204" alt="Three Wearism phone screens: a social feed of outfits, today's suggested look, and a request to swap clothes."><figcaption>App screens from the Wearism site, which describes them as representative of the build in testing.</figcaption></figure>
+    </div>
+    <section>
+      <h3>Why buy more when the wardrobe is already full?</h3>
+      <div class="cs-body"><p>Most people can't remember everything in their wardrobe, so they wear the same few things and buy more. Wearism builds the wardrobe from photos, then suggests outfits and lets people swap or sell what they don't wear.</p></div>
+    </section>
+    <section>
+      <h3>My part</h3>
+      <div class="cs-body"><ul><li>Backend APIs for the wardrobe, marketplace and social features.</li><li>Async processing, so slow image work doesn't hold up a request.</li><li>Connecting all of it to the React Native app.</li></ul></div>
+    </section>
+    <section class="wide">
+      <h3>How it fits together</h3>
+      <div class="cs-dia" role="img" aria-label="The React Native app calls a Node.js and Fastify API. Image jobs go through a queue to a FastAPI vision service using YOLOv11. Results are stored in PostgreSQL and MongoDB."><div class="node"><b>Mobile app</b><span>React Native</span></div><div class="node own"><b>API</b><span>Node.js, Fastify</span></div><div class="node own"><b>Job queue</b><span>Celery, Redis</span></div><div class="node"><b>Vision service</b><span>FastAPI, YOLOv11, PyTorch</span></div><div class="side"><b>Storage</b><span>PostgreSQL, MongoDB</span></div></div>
+      <div class="cs-under"><p class="cs-key">Marked boxes are my main area. A simplified view, drawn from the project's tech list.</p><button type="button" class="lo-btn" data-replay>Replay the path</button></div>
+    </section>
+    <section>
+      <h3>The result</h3>
+      <div class="cs-body"><p>The site is live with an early access list, and it describes the app as in testing.</p></div>
+    </section>
+    <nav class="cs-next" aria-label="Next case study"><a href="#toolvio" data-case="toolvio"><span>Next</span><b>Toolvio</b><svg viewBox="0 0 40 24" width="60" height="36" aria-hidden="true"><path d="M2 12h34M27 3l9 9-9 9"></path></svg></a></nav>
+  </div>
+</article>
+<article class="case" id="case-toolvio" aria-labelledby="case-toolvio-h" hidden>
+  <div class="cs-in">
+    <div class="cs-top">
+      <div class="cs-head">
+        <button type="button" class="cs-back" data-case-close><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M12.5 4.500 7 10l5.500 5.500"></path></svg>Back to work</button>
+        <h2 id="case-toolvio-h" tabindex="-1">Toolvio</h2>
+        <p class="cs-lede">Describe your data once and get an API that also works offline.</p>
+        <dl><div><dt>Role</dt><dd>Backend: sync, versioning, audit</dd></div><div><dt>When</dt><dd>2025</dd></div><div><dt>Team</dt><dd>Two backend contributors</dd></div><div><dt>Built with</dt><dd>Node.js, Express, MongoDB, Redis, Docker Compose</dd></div><div><dt>Links</dt><dd><a href="https://github.com/husnain417/Toolvio_Backend" target="_blank" rel="noopener">Code on GitHub</a></dd></div></dl>
+      </div>
+      <figure><img class="case-pic" src="/img/toolvio.webp" width="1500" height="1000" alt="Three concept phone screens: today's jobs while offline, a finished job with its map, checklist and photos, and a sync screen where one edit clashes with a job the office deleted."><figcaption>Concept screens made for this page, based on how the backend works. The repository holds the backend, not a mobile app.</figcaption></figure>
+    </div>
+    <section>
+      <h3>What happens when two people edit the same job offline?</h3>
+      <div class="cs-body"><p>A field service business keeps changing what it records about customers, jobs and invoices. Each change normally means new code and a release. Its technicians also work where there is no signal, and two people can edit the same job.</p></div>
+    </section>
+    <section>
+      <h3>My part</h3>
+      <div class="cs-body"><ul><li>The audit log, with history and rollback.</li><li>Offline sync, and the rules for resolving conflicting edits.</li><li>Schema versions that separate safe changes from breaking ones, with migrations that can be undone.</li></ul><p>A teammate built sign-in and tenant roles.</p></div>
+    </section>
+    <section class="wide">
+      <h3>Try the sync</h3>
+      <p class="cs-intro">Edit either phone, then reconnect them. The outcomes follow the backend's default rules.</p>
+      <div class="cs-sync" data-sync>
+        <div class="sync-top"><b>Two phones, one job</b><div class="tabs" role="group" aria-label="Choose what happens offline"><button type="button" class="lo-btn" data-k="fields" aria-pressed="true">Different fields</button><button type="button" class="lo-btn" data-k="same" aria-pressed="false">Same field</button><button type="button" class="lo-btn" data-k="gone" aria-pressed="false">Deleted job</button></div></div>
+        <div class="sync-grid"><div class="dev" data-dev="a"><p class="dev-h"><b>Phone A</b><span>Offline</span></p><label class="fld" data-f="status"><span>Status</span><select name="astatus"><option value="Scheduled">Scheduled</option><option value="On site">On site</option><option value="Needs parts">Needs parts</option><option value="Done">Done</option></select></label><label class="fld" data-f="notes"><span>Notes</span><input name="anotes" type="text" maxlength="40" autocomplete="off" value="Use side gate"></label></div><div class="dev srv" data-dev="s"><p class="dev-h"><b>Server</b><span>Version 1</span></p><p class="fld" data-f="status"><span>Status</span><b>Scheduled</b></p><p class="fld" data-f="notes"><span>Notes</span><b>Use side gate</b></p></div><div class="dev" data-dev="b"><p class="dev-h"><b>Phone B</b><span>Offline</span></p><label class="fld" data-f="status"><span>Status</span><select name="bstatus"><option value="Scheduled">Scheduled</option><option value="On site">On site</option><option value="Needs parts">Needs parts</option><option value="Done">Done</option></select></label><label class="fld" data-f="notes"><span>Notes</span><input name="bnotes" type="text" maxlength="40" autocomplete="off" value="Use side gate"></label></div></div>
+        <div role="status"><ol class="sync-log"><li>Both phones are offline. Changes stay on the phone until it reconnects.</li></ol></div>
+        <div class="ctl"><button type="button" class="lo-btn main" data-join>Reconnect both</button><button type="button" class="lo-btn" data-reset>Start again</button></div>
+      </div>
+    </section>
+    <section class="wide">
+      <h3>How it fits together</h3>
+      <div class="cs-dia" role="img" aria-label="An offline client sends its changes to the API. The conflict resolver checks them and writes to MongoDB. Every write lands in the audit log, which feeds changes back to clients."><div class="node"><b>Client</b><span>Works offline, keeps its last version number</span></div><div class="node"><b>API</b><span>Express, endpoints built from schemas</span></div><div class="node own"><b>Conflict resolver</b><span>Compares edits field by field</span></div><div class="node own"><b>Data and audit log</b><span>MongoDB, one number per change</span></div><div class="loop own"><i></i><b>Sync feed</b><span>Everything after the client's last version</span></div></div>
+      <div class="cs-under"><p class="cs-key">Marked boxes are the parts I built.</p><button type="button" class="lo-btn" data-replay>Replay the path</button></div>
+    </section>
+    <section>
+      <h3>A hard decision</h3>
+      <div class="cs-body"><p><b>Where should offline clients read changes from?</b> I used the audit log. Every write already lands there with a rising version number, so a client only asks for what came after its last one. One log now covers history, rollback and sync.</p><p><b>The trade-off:</b> a write can be recorded twice, once by the API and once by MongoDB's change stream, so the sync feed has to remove duplicates. It also needs MongoDB to run as a replica set. A client more than 1,000 versions behind starts again with a full sync.</p></div>
+    </section>
+    <section>
+      <h3>The result</h3>
+      <div class="cs-body"><p>Two people can edit different fields of the same record offline and keep both changes. If they change the same field, the last one to sync wins and the log keeps the earlier value. An edit to a record that has since been deleted is not applied. It is flagged for a person.</p></div>
+    </section>
+    <nav class="cs-next" aria-label="Next case study"><a href="#millos" data-case="millos"><span>Next</span><b>MillOS</b><svg viewBox="0 0 40 24" width="60" height="36" aria-hidden="true"><path d="M2 12h34M27 3l9 9-9 9"></path></svg></a></nav>
+  </div>
+</article>
+</div>
+</div>
+<script type="module" src="/src/site.js"></script>
 </body>
 </html>
