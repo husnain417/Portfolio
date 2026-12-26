@@ -9,7 +9,7 @@ https://portfolio-beta-gold-26.vercel.app/
 - The room with the desk and the lamp is a three.js scene (`src/scene/`). One canvas is used for the first screen, the projects and the contact section.
 - Without WebGL the page shows a picture of the figure, and the projects as a normal list.
 - Case studies are hash routes (`#millos`, `#olli`, `#wearism`, `#toolvio`), so the browser's Back button works. See `sync` in `src/site.js`.
-- Light by default, with a dark theme on the button. Reduced motion is respected.
+- Dark by default, with a light theme on the button. Reduced motion is respected.
 
 ## Run it
 

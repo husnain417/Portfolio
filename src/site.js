@@ -63,9 +63,9 @@ function start(root) {
    * Theme. In light mode the room lights go down for the show and come up again after it.
    * The button always flips what you see; during the show it moves only the room lights.
    */
-  let choice = 'light'
+  let choice = 'dark'
   try {
-    if (localStorage.getItem('theme') === 'dark') choice = 'dark'
+    if (localStorage.getItem('theme') === 'light') choice = 'light'
   } catch {}
   let show = false
   let lightsUp = false // turned up by hand during the show

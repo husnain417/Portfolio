@@ -8,7 +8,7 @@
 <link rel="canonical" href="__SITE_URL__">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta name="theme-color" content="#f3f5f6">
+<meta name="theme-color" content="#0f1214">
 <meta property="og:type" content="website">
 <meta property="og:url" content="__SITE_URL__">
 <meta property="og:title" content="Ghulam Husnain, AI engineer">
@@ -25,11 +25,11 @@
 <link rel="stylesheet" href="/src/styles/sections.css">
 </head>
 <body>
-<div class="site" data-theme="light" tabindex="-1">
+<div class="site" data-theme="dark" tabindex="-1">
 <script>
 // Before the first paint: the layout with the 3D room, and the saved theme.
 var site=document.querySelector('.site');site.classList.add('gl');
-try{if(localStorage.getItem('theme')==='dark')site.dataset.theme='dark'}catch(e){}
+try{if(localStorage.getItem('theme')==='light')site.dataset.theme='light'}catch(e){}
 </script>
 <a class="skip" href="#work">Skip to the work</a>
 <div class="back"></div>
@@ -39,7 +39,7 @@ try{if(localStorage.getItem('theme')==='dark')site.dataset.theme='dark'}catch(e)
   <div class="bar-in">
     <a class="brand" href="#top">Ghulam Husnain</a>
     <nav aria-label="Main"><a href="#work">Work</a><a href="#experience">Experience</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
-    <button class="theme" type="button" aria-label="Turn the lights off">
+    <button class="theme" type="button" aria-label="Turn the lights on">
       <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><circle cx="10" cy="10" r="7.2" fill="none" stroke="currentColor" stroke-width="1.6"></circle><path d="M10 2.8a7.2 7.2 0 0 1 0 14.400z" fill="currentColor"></path></svg>
     </button>
   </div>
@@ -158,7 +158,7 @@ try{if(localStorage.getItem('theme')==='dark')site.dataset.theme='dark'}catch(e)
         <h3>The Small Web</h3>
         <div class="lo-what"><p>A small browser with its own web, where people publish, search and visit sandboxed pages.</p><p class="lo-with"><span class="lo-sr">Built with </span>Next.js, NestJS, MongoDB</p></div>
         <p class="lo-when">Dec 2026</p>
-        <p class="lo-links"><a href="https://www.loom.com/share/f329ea916e394956baefe82b6a47e3cb" target="_blank" rel="noopener" aria-label="Video walkthrough of The Small Web">Video</a><a href="https://github.com/husnain417/small-web" target="_blank" rel="noopener" aria-label="Code for The Small Web">Code</a></p>
+        <p class="lo-links"><a href="https://github.com/husnain417/small-web" target="_blank" rel="noopener" aria-label="Code for The Small Web">Code</a></p>
       </li>
       <li>
         <h3>Client OS</h3>
