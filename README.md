@@ -25,6 +25,7 @@ npm run preview   # serve the build
 ```text
 index.html                all the text, the case studies and the share tags
 public/                   images, icons, share image, résumé
+src/opening.js            the hopping lamp shown while the desk loads
 src/site.js               scroll, layout, theme, links, case pages, scroll bar
 src/sections.js           the agent loop, the timeline and the tools map
 src/scene/                the 3D room, lamp, wall and desk

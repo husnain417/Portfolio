@@ -37,10 +37,11 @@ const toward = (from, to, by, near = 0.0015) => (Math.abs(to - from) < near ? to
 const pxPerUnit = (view, z) => (view.k * 8) / (CAM_Z - z)
 
 /* s is the state the page keeps: sizes, framing, scroll and theme. See site.js. */
-export async function makeRoom({ canvas, s, title, onLamp, onNext, onLive, onLost }) {
-  const load = (name) => new TextureLoader().loadAsync(ASSETS[name])
+export async function makeRoom({ canvas, s, title, onLamp, onNext, onLive, onLost, onStep, quiet }) {
+  const load = (name) => new TextureLoader().loadAsync(ASSETS[name]).then((map) => (onStep(), map))
   const fonts = Promise.all(['500', '600'].map((w) => document.fonts.load(`${w} 40px 'Host Grotesk'`)))
   const [pictures] = await Promise.all([Promise.all(['figure', 'figure-normal', 'figure-depth'].map(load)), fonts])
+  await quiet()
   const renderer = new WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'low-power' })
   renderer.shadowMap.enabled = true
   renderer.shadowMap.type = PCFSoftShadowMap
@@ -486,7 +487,9 @@ export async function makeRoom({ canvas, s, title, onLamp, onNext, onLive, onLos
 
   fit()
   frame(0)
+  onStep()
   await renderer.compileAsync(scene, camera)
+  await quiet()
   if (dead) return { stop }
   born = performance.now()
   setTimeout(wake, 300)

@@ -8,6 +8,7 @@
 <link rel="canonical" href="__SITE_URL__">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="color-scheme" content="dark light">
 <meta name="theme-color" content="#0f1214">
 <meta property="og:type" content="website">
 <meta property="og:url" content="__SITE_URL__">
@@ -31,6 +32,32 @@
 <link rel="stylesheet" href="/src/styles/sections.css">
 </head>
 <body>
+<!-- The lamp that opens the page. See src/opening.js. -->
+<div class="intro" aria-hidden="true">
+  <svg viewBox="0 0 440 230">
+    <defs>
+      <linearGradient id="beam" x2="0" y2="1"><stop stop-color="#ffdca6" stop-opacity=".9"/><stop offset="1" stop-color="#ffdca6" stop-opacity=".1"/></linearGradient>
+      <linearGradient id="hood"><stop stop-color="#ff7a45"/><stop offset="1" stop-color="#c23c12"/></linearGradient>
+      <clipPath id="above"><path d="M-400-300H900V200H-400z"/></clipPath>
+    </defs>
+    <ellipse class="in-shade" cy="4" rx="38" ry="5" fill="#e8502a" fill-opacity=".22"/>
+    <path d="M70 203H370" stroke="#2b3238" stroke-width="2" stroke-linecap="round"/>
+    <path class="in-line" d="M70 203H370" pathLength="1" stroke="#ff7038" stroke-width="2" stroke-linecap="round"/>
+    <g clip-path="url(#above)">
+      <g class="in-lamp">
+        <path class="in-arm" fill="none" stroke="#9a9d9e" stroke-width="5.500" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle class="in-elbow" r="7" fill="#e8502a"/>
+        <path d="M-28 0Q-28-9-16-9H16Q28-9 28 0z" fill="url(#hood)"/>
+        <g class="in-head">
+          <path class="in-beam" d="M-24 34H24L120 260H-120z" fill="url(#beam)"/>
+          <path d="M-9-13Q0-20 9-13L12-4Q24 12 27 33H-27Q-24 12-12-4z" fill="url(#hood)"/>
+          <ellipse class="in-bulb" cy="33" rx="27" ry="5" fill="#54190b"/>
+        </g>
+      </g>
+    </g>
+  </svg>
+</div>
+<!-- opening.js -->
 <div class="site" data-theme="dark" tabindex="-1">
 <script>
 // Before the first paint: the layout with the 3D room, and the saved theme.

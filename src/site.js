@@ -8,6 +8,7 @@ const STEP = 0.8 // screens of scroll per project
 const onDesk = (deskY, k) => deskY - CAM_Y * k * (8 / 8.38)
 
 function start(root) {
+  const opening = window.opening || { step() {}, end() {}, ground() {} }
   const $ = (q) => root.querySelector(q)
   const $$ = (q) => [...root.querySelectorAll(q)]
   const reduce = matchMedia('(prefers-reduced-motion: reduce)')
@@ -368,6 +369,7 @@ function start(root) {
 
   /* Without WebGL the page is plain: text, then pictures. */
   function plain() {
+    opening.end()
     room?.stop()
     room = null
     show = false
@@ -397,7 +399,12 @@ function start(root) {
     title: $('h1'),
     onLamp,
     onNext: () => go(startOf((Math.max(s.index, 0) + 1) % 4)),
-    onLive: () => root.classList.add('live'),
+    onStep: opening.step,
+    quiet: opening.ground,
+    onLive: () => {
+      root.classList.add('live')
+      opening.end()
+    },
     onLost: plain,
   })
     .then((made) => {

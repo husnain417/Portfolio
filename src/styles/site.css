@@ -1,4 +1,21 @@
-body{margin:0}
+body{margin:0;background:#0f1214}
+
+/* The opening. --at is how much has loaded, --hole is how far the light has spread from the lamp at --x --y. */
+@property --hole{syntax:'<length>';inherits:false;initial-value:0px}
+.intro{display:none}
+.opening .intro{display:grid;place-items:center;position:fixed;inset:0;z-index:20;background:#07090c}
+.intro svg{width:min(580px,100vw);overflow:visible}
+.in-line{stroke-dasharray:1 1;stroke-dashoffset:calc(1 - var(--at,.12));transition:stroke-dashoffset .45s cubic-bezier(.2,.7,.2,1)}
+.in-beam{opacity:0}
+.intro.on{--hole:135vmax;pointer-events:none;background:radial-gradient(circle at var(--x) var(--y),#3d2a19,#07090c 50vmax);mask-image:radial-gradient(circle at var(--x) var(--y),transparent calc(var(--hole) - 40vmax),#000 var(--hole));transition:--hole 1.15s cubic-bezier(.5,0,.5,1) .55s}
+.on .in-beam{animation:in-click .42s both}
+.on .in-bulb{fill:#fff0cf}
+@keyframes in-click{0%,40%{opacity:0}16%{opacity:.8}62%,100%{opacity:1}}
+@media (prefers-reduced-motion:reduce){
+  .intro.on{--hole:0px;mask-image:none;opacity:0;transition:opacity .4s .3s}
+  .on .in-beam{animation:none;opacity:1}
+}
+
 @font-face{font-family:'Host Grotesk';font-weight:400;font-display:swap;src:url(@fontsource/host-grotesk/files/host-grotesk-latin-400-normal.woff2) format('woff2')}
 @font-face{font-family:'Host Grotesk';font-weight:500;font-display:swap;src:url(@fontsource/host-grotesk/files/host-grotesk-latin-500-normal.woff2) format('woff2')}
 @font-face{font-family:'Host Grotesk';font-weight:600;font-display:swap;src:url(@fontsource/host-grotesk/files/host-grotesk-latin-600-normal.woff2) format('woff2')}
