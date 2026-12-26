@@ -21,6 +21,12 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"Ghulam Husnain","jobTitle":"AI engineer","url":"__SITE_URL__","sameAs":["https://github.com/husnain417","https://www.linkedin.com/in/ghulam-husnain-48b857315/"]}
 </script>
+<link rel="preload" as="font" type="font/woff2" crossorigin href="/node_modules/@fontsource/host-grotesk/files/host-grotesk-latin-400-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="/node_modules/@fontsource/host-grotesk/files/host-grotesk-latin-500-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="/node_modules/@fontsource/host-grotesk/files/host-grotesk-latin-600-normal.woff2">
+<link rel="preload" as="image" crossorigin href="/img/figure.webp">
+<link rel="preload" as="image" crossorigin href="/img/figure-normal.webp">
+<link rel="preload" as="image" crossorigin href="/img/figure-depth.webp">
 <link rel="stylesheet" href="/src/styles/site.css">
 <link rel="stylesheet" href="/src/styles/sections.css">
 </head>
@@ -77,7 +83,7 @@ try{if(localStorage.getItem('theme')==='light')site.dataset.theme='light'}catch(
         <dt>My part</dt><dd>Features and fixes across the frontend, backend and agent harness, including pricing and chat. I also built the actions behind Milli, its voice assistant, and updated the Help Center.</dd>
       </dl>
       <p class="acts"><a class="go" href="#millos" data-case="millos" aria-label="Read the MillOS case study">Read the case study</a><a class="visit" href="https://millos.ai/" target="_blank" rel="noopener">Visit millos.ai</a></p>
-      <a class="shot" href="#millos" data-case="millos" tabindex="-1"><img src="/img/millos.webp" width="1611" height="1070" alt="Takeoff Studio in MillOS: an elevation drawing with coloured measurements above a list of cabinets, countertops and quantities."></a>
+      <a class="shot" href="#millos" data-case="millos" tabindex="-1"><img src="/img/millos.webp" loading="lazy" fetchpriority="low" width="1611" height="1070" alt="Takeoff Studio in MillOS: an elevation drawing with coloured measurements above a list of cabinets, countertops and quantities."></a>
     </article>
     <article id="olli">
       <h3>Olli Insure <span>2026</span></h3>
@@ -87,7 +93,7 @@ try{if(localStorage.getItem('theme')==='light')site.dataset.theme='light'}catch(
         <dt>Built with</dt><dd>Next.js, Node.js, PostgreSQL on PlanetScale</dd>
       </dl>
       <p class="acts"><a class="go" href="#olli" data-case="olli" aria-label="Read the Olli Insure case study">Read the case study</a><a class="visit" href="https://olli.insure" target="_blank" rel="noopener">Visit olli.insure</a></p>
-      <a class="shot" href="#olli" data-case="olli" tabindex="-1"><img src="/img/olli.webp" width="1800" height="1125" alt="The General Liability page on Olli, with limits, deductible and a Get Your Quote button."></a>
+      <a class="shot" href="#olli" data-case="olli" tabindex="-1"><img src="/img/olli.webp" loading="lazy" fetchpriority="low" width="1800" height="1125" alt="The General Liability page on Olli, with limits, deductible and a Get Your Quote button."></a>
     </article>
     <article id="wearism">
       <h3>Wearism <span>2025 to 2026</span></h3>
@@ -97,7 +103,7 @@ try{if(localStorage.getItem('theme')==='light')site.dataset.theme='light'}catch(
         <dt>Built with</dt><dd>Fastify, FastAPI, Celery, React Native, YOLOv11, PyTorch, PostgreSQL, MongoDB, Redis</dd>
       </dl>
       <p class="acts"><a class="go" href="#wearism" data-case="wearism" aria-label="Read the Wearism case study">Read the case study</a><a class="visit" href="https://www.thewearism.com" target="_blank" rel="noopener">Visit thewearism.com</a></p>
-      <a class="shot" href="#wearism" data-case="wearism" tabindex="-1"><img src="/img/wearism.webp" width="1800" height="1204" alt="Three Wearism phone screens: a social feed of outfits, today's suggested look, and a request to swap clothes."></a>
+      <a class="shot" href="#wearism" data-case="wearism" tabindex="-1"><img src="/img/wearism.webp" loading="lazy" fetchpriority="low" width="1800" height="1204" alt="Three Wearism phone screens: a social feed of outfits, today's suggested look, and a request to swap clothes."></a>
     </article>
     <article id="toolvio">
       <h3>Toolvio <span>2025</span></h3>
@@ -108,7 +114,7 @@ try{if(localStorage.getItem('theme')==='light')site.dataset.theme='light'}catch(
         <dt>Picture</dt><dd>Concept screens for the technician's app.</dd>
       </dl>
       <p class="acts"><a class="go" href="#toolvio" data-case="toolvio" aria-label="Read the Toolvio case study">Read the case study</a><a class="visit" href="https://github.com/husnain417/Toolvio_Backend" target="_blank" rel="noopener">Read the code</a></p>
-      <a class="shot" href="#toolvio" data-case="toolvio" tabindex="-1"><img src="/img/toolvio.webp" width="1500" height="1000" alt="Three concept phone screens: today's jobs while offline, a finished job with its map, checklist and photos, and a sync screen where one edit clashes with a job the office deleted."></a>
+      <a class="shot" href="#toolvio" data-case="toolvio" tabindex="-1"><img src="/img/toolvio.webp" loading="lazy" fetchpriority="low" width="1500" height="1000" alt="Three concept phone screens: today's jobs while offline, a finished job with its map, checklist and photos, and a sync screen where one edit clashes with a job the office deleted."></a>
     </article>
     </div>
   </section>
@@ -267,7 +273,7 @@ try{if(localStorage.getItem('theme')==='light')site.dataset.theme='light'}catch(
         <a class="lo-go" href="#olli" data-case="olli">See Olli Insure</a>
       </li>
       <li>
-        <span class="lo-crop sync"><img src="/img/toolvio.webp" alt="" loading="lazy"></span>
+        <span class="lo-crop sync"><img src="/img/toolvio.webp" loading="lazy" alt="" loading="lazy"></span>
         <h3>Backends and APIs</h3>
         <p>APIs that hold up when things go wrong: offline sync, audit history, background jobs and rate limits.</p>
         <a class="lo-go" href="#toolvio" data-case="toolvio">See Toolvio</a>
@@ -303,7 +309,7 @@ try{if(localStorage.getItem('theme')==='light')site.dataset.theme='light'}catch(
         <p class="cs-lede">An AI estimator for commercial millwork and casework shops.</p>
         <dl><div><dt>Role</dt><dd>AI and full stack, at Z360</dd></div><div><dt>When</dt><dd>2026 to now</dd></div><div><dt>Team</dt><dd>10 to 15 people</dd></div><div><dt>Links</dt><dd><a href="https://millos.ai/" target="_blank" rel="noopener">millos.ai</a></dd></div></dl>
       </div>
-      <figure><img class="case-pic" src="/img/millos.webp" width="1611" height="1070" alt="Takeoff Studio in MillOS: an elevation drawing with coloured measurements above a list of cabinets, countertops and quantities."><figcaption>Takeoff Studio, as shown on the public MillOS site.</figcaption></figure>
+      <figure><img class="case-pic" src="/img/millos.webp" loading="lazy" width="1611" height="1070" alt="Takeoff Studio in MillOS: an elevation drawing with coloured measurements above a list of cabinets, countertops and quantities."><figcaption>Takeoff Studio, as shown on the public MillOS site.</figcaption></figure>
     </div>
     <section>
       <h3>Can a shop trust a price an AI worked out?</h3>
@@ -334,7 +340,7 @@ try{if(localStorage.getItem('theme')==='light')site.dataset.theme='light'}catch(
         <p class="cs-lede">Business insurance for people who work for themselves.</p>
         <dl><div><dt>Role</dt><dd>Full Stack Developer</dd></div><div><dt>When</dt><dd>March to September 2026</dd></div><div><dt>Team</dt><dd>10 to 15 people</dd></div><div><dt>Built with</dt><dd>Next.js, Node.js, PostgreSQL, PlanetScale</dd></div><div><dt>Links</dt><dd><a href="https://olli.insure" target="_blank" rel="noopener">olli.insure</a></dd></div></dl>
       </div>
-      <figure><img class="case-pic" src="/img/olli.webp" width="1800" height="1125" alt="The General Liability page on Olli, with limits, deductible and a Get Your Quote button."><figcaption>A public coverage page. The signed-in quote and payment screens are private.</figcaption></figure>
+      <figure><img class="case-pic" src="/img/olli.webp" loading="lazy" width="1800" height="1125" alt="The General Liability page on Olli, with limits, deductible and a Get Your Quote button."><figcaption>A public coverage page. The signed-in quote and payment screens are private.</figcaption></figure>
     </div>
     <section>
       <h3>How do you get insured when you work for yourself?</h3>
@@ -361,7 +367,7 @@ try{if(localStorage.getItem('theme')==='light')site.dataset.theme='light'}catch(
         <p class="cs-lede">Outfits from the clothes you already own.</p>
         <dl><div><dt>Role</dt><dd>Backend and app integration</dd></div><div><dt>When</dt><dd>2025 to 2026</dd></div><div><dt>Built with</dt><dd>React Native, Fastify, FastAPI, Celery, YOLOv11, PyTorch, PostgreSQL, MongoDB, Redis</dd></div><div><dt>Links</dt><dd><a href="https://www.thewearism.com" target="_blank" rel="noopener">thewearism.com</a></dd></div></dl>
       </div>
-      <figure><img class="case-pic" src="/img/wearism.webp" width="1800" height="1204" alt="Three Wearism phone screens: a social feed of outfits, today's suggested look, and a request to swap clothes."><figcaption>App screens from the Wearism site, which describes them as representative of the build in testing.</figcaption></figure>
+      <figure><img class="case-pic" src="/img/wearism.webp" loading="lazy" width="1800" height="1204" alt="Three Wearism phone screens: a social feed of outfits, today's suggested look, and a request to swap clothes."><figcaption>App screens from the Wearism site, which describes them as representative of the build in testing.</figcaption></figure>
     </div>
     <section>
       <h3>Why buy more when the wardrobe is already full?</h3>
@@ -392,7 +398,7 @@ try{if(localStorage.getItem('theme')==='light')site.dataset.theme='light'}catch(
         <p class="cs-lede">Describe your data once and get an API that also works offline.</p>
         <dl><div><dt>Role</dt><dd>Backend: sync, versioning, audit</dd></div><div><dt>When</dt><dd>2025</dd></div><div><dt>Team</dt><dd>Two backend contributors</dd></div><div><dt>Built with</dt><dd>Node.js, Express, MongoDB, Redis, Docker Compose</dd></div><div><dt>Links</dt><dd><a href="https://github.com/husnain417/Toolvio_Backend" target="_blank" rel="noopener">Code on GitHub</a></dd></div></dl>
       </div>
-      <figure><img class="case-pic" src="/img/toolvio.webp" width="1500" height="1000" alt="Three concept phone screens: today's jobs while offline, a finished job with its map, checklist and photos, and a sync screen where one edit clashes with a job the office deleted."><figcaption>Concept screens made for this page, based on how the backend works. The repository holds the backend, not a mobile app.</figcaption></figure>
+      <figure><img class="case-pic" src="/img/toolvio.webp" loading="lazy" width="1500" height="1000" alt="Three concept phone screens: today's jobs while offline, a finished job with its map, checklist and photos, and a sync screen where one edit clashes with a job the office deleted."><figcaption>Concept screens made for this page, based on how the backend works. The repository holds the backend, not a mobile app.</figcaption></figure>
     </div>
     <section>
       <h3>What happens when two people edit the same job offline?</h3>
